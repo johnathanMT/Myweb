@@ -11,7 +11,7 @@ const OCTAGON =
 
 const PORTAL_URL = 'https://www.myothantnaing.com'
 const PORTAL_IMG =
-  'https://res.cloudinary.com/dhlhzmmtt/image/upload/v1787551393/IMG_3878_copy_num8bp.jpg'
+  'https://res.cloudinary.com/dhlhzmmtt/image/upload/f_auto,q_auto/v1787551393/IMG_3878_copy_num8bp.jpg'
 
 export default function DiscoveryPortal() {
   return (
