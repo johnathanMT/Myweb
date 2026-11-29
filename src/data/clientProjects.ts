@@ -113,4 +113,18 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     liveLabel: 'View on GitHub',
     badge: 'Open source',
   },
+  {
+    id: 'christmas-sky-clock',
+    name: 'Christmas Sky Clock',
+    url: 'https://github.com/johnathanMT/x_mas_sky_clock',
+    thumb: 'projects/christmas-sky-clock.webp',
+    kind: 'IoT · M5Stack · Embedded Python',
+    description:
+      'The December edition of the Live Sky Clock: a pixel-art Christmas town with a decorated tree, Japanese-style winter illuminations and a sleigh on Christmas Eve, all under the real sky and live weather.',
+    highlights: ['Lights switch on at real sunset', 'Snow only when it really snows', 'CI with privacy scan + PC simulator'],
+    stack: ['MicroPython', 'UIFlow2', 'M5Stack Core', 'Open-Meteo API', 'GitHub Actions'],
+    caseStudy: 'christmas-sky-clock',
+    liveLabel: 'View on GitHub',
+    badge: 'Open source',
+  },
 ]

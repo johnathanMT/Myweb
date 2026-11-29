@@ -577,6 +577,104 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     },
   },
+
+  // ── Christmas Sky Clock ─────────────────────────────────────────────────────
+  {
+    slug: 'christmas-sky-clock',
+    name: 'Christmas Sky Clock',
+    liveUrl: 'https://github.com/johnathanMT/x_mas_sky_clock',
+    thumb: 'projects/christmas-sky-clock-demo.webp',
+    thumbSize: [980, 740],
+    thumbAlt: 'Christmas Sky Clock demo: nine screens showing dawn, day, snowy day, windy dusk, clear night, snowy night, Christmas Eve with a sleigh, rain and a thunderstorm',
+    stack: ['MicroPython', 'UIFlow2', 'M5Stack Core', 'Open-Meteo API', 'Pillow', 'GitHub Actions'],
+    architecture: ['Wi-Fi · NTP time', 'Open-Meteo weather + sun times', 'Sky phase · lights on at dusk · real snow', '8-bit off-screen canvas', 'M5Stack 320×240 display'],
+    copy: {
+      en: {
+        kind: 'Personal project · IoT · Embedded Python',
+        summary: 'The December edition of my Live Sky Clock. A pixel-art Christmas town — a decorated tree, a fir forest, a small Christmas market and Japanese-style winter illuminations — lives under the real sky, the real moon and the live weather.',
+        liveLabel: 'View on GitHub',
+        problem: [
+          'After the Tazaungdaing clock, I wanted a seasonal theme for December that still feels honest: the sky should match the one outside, not a postcard.',
+          'Christmas pictures usually show deep snow, but snow in December is rare where I live. Drawing snow every day would make the “live sky” a lie, so the scene had to look festive without inventing the weather.',
+          'Everything still had to fit the M5Stack Core: a 320×54 animated strip, no PSRAM, and about 12 frames per second.',
+        ],
+        role: [
+          'Researched how Japanese winter illuminations are designed, then designed and drew every object in code: the tree, cabin, market, illuminated street trees, light tunnel, post box, shoppers and a Christmas Eve sleigh.',
+          'Reused the clock’s weather, calendar and canvas engine, and rebuilt the scene, effects and status bar for December.',
+          'Prepared the project for open source: a git-ignored settings file, a privacy-checking CI pipeline and a PC simulator that renders every demo sky.',
+        ],
+        decisions: [
+          { title: 'Real illumination styles, scaled to pixels', detail: 'Japanese street illuminations often wrap bare trees in champagne-gold LEDs, or use blue and white lights that look like falling snow, and many have a tunnel of lights. The town has one of each. With so few pixels, each one gets its own motion — sparkle, snowfall, a travelling wave — instead of more dots.' },
+          { title: 'Lights on at sunset, like the real thing', detail: 'Illuminations switch on at dusk, from the real sunset time. By day you see bare trees, ornaments with small glints and unlit wires; after sunset the tree runs a colour chase and the windows glow.' },
+          { title: 'Snow only when it really snows', detail: 'White ground, snow on roofs and trees, snow caps on the hills and a snowman appear only when Open-Meteo reports snow. On clear nights, slow floating light “bokeh”, twinkling stars and a rare shooting star fill the sky instead.' },
+          { title: 'Gentle on the eyes', detail: 'Light patterns change only twice a second and never all at once, so the screen never strobes. Lightning is short and limited to the sky area, and the eco mode stops the animation completely.' },
+          { title: 'Countdown and Myanmar calendar together', detail: 'The status row alternates every six seconds between a countdown — “XMAS IN 7 DAYS”, “CHRISTMAS EVE”, then “NEW YEAR IN 5 DAYS” — and the Myanmar month and moon day, so the December theme keeps the original clock’s calendar.' },
+          { title: 'Safe to publish', detail: 'Wi-Fi details and location live only in a git-ignored secrets.py; the public code uses a placeholder city. A GitHub Actions pipeline lints the code, compiles it with mpy-cross, blocks any committed secrets.py or hard-coded Wi-Fi details, runs a Gitleaks scan, and renders preview screenshots.' },
+        ],
+        results: [
+          'An open-source December theme with ten demo skies, from dawn and snow to a thunderstorm and Christmas Eve.',
+          'A Pillow-based PC simulator, so the scene can be checked and screenshotted without the device.',
+          'I learned to turn design research into rules for a tiny screen, and to keep a public repository free of personal data with automated checks.',
+        ],
+      },
+      mm: {
+        kind: 'ကိုယ်ပိုင် project · IoT · Embedded Python',
+        summary: 'Live Sky Clock ၏ ဒီဇင်ဘာလ version ဖြစ်ပါသည်။ အလှဆင်ထားသော ခရစ်စမတ်သစ်ပင်၊ ထင်းရှူးတော၊ ခရစ်စမတ်ဈေးနှင့် ဂျပန်စတိုင် ဆောင်းရာသီ illumination များပါသော pixel-art မြို့လေးသည် အမှန်တကယ် ကောင်းကင်၊ လနှင့် လက်ရှိရာသီဥတုအောက်တွင် ရှိနေပါသည်။',
+        liveLabel: 'GitHub တွင် ကြည့်ရန်',
+        problem: [
+          'တန်ဆောင်တိုင် version ပြီးနောက် ဒီဇင်ဘာလအတွက် ပွဲတော် theme တစ်ခု လိုချင်ခဲ့ပါသည်။ သို့သော် ကောင်းကင်သည် ပို့စ်ကတ်ပုံမဟုတ်ဘဲ ပြင်ပကောင်းကင်နှင့် တူညီရမည် ဖြစ်ပါသည်။',
+          'ခရစ်စမတ်ပုံများတွင် နှင်းထူထူ ပါလေ့ရှိသော်လည်း ကျွန်တော်နေထိုင်ရာ ဒေသတွင် ဒီဇင်ဘာလ၌ နှင်းကျခဲပါသည်။ နေ့တိုင်း နှင်းဆွဲထားပါက "live sky" သည် မမှန်တော့သဖြင့် ရာသီဥတုကို မလိမ်ဘဲ ပွဲတော်ဆန်အောင် ဒီဇိုင်းဆွဲရပါသည်။',
+          'ထို့အပြင် PSRAM မပါသော M5Stack Core ပေါ်ရှိ 320×54 animation အပိုင်းတွင် တစ်စက္ကန့် ၁၂ frame ခန့်ဖြင့် အလုပ်လုပ်ရပါသည်။',
+        ],
+        role: [
+          'ဂျပန် ဆောင်းရာသီ illumination များ၏ ဒီဇိုင်းကို လေ့လာပြီး သစ်ပင်၊ အိမ်လေး၊ ဈေး၊ မီးထွန်းထားသော လမ်းဘေးသစ်ပင်များ၊ အလင်းဥမင်၊ စာတိုက်ပုံး၊ ဈေးဝယ်သူများနှင့် Christmas Eve sleigh အားလုံးကို code ဖြင့် ဒီဇိုင်းဆွဲခဲ့ပါသည်။',
+          'နာရီ၏ ရာသီဥတု၊ ပြက္ခဒိန်နှင့် canvas engine ကို ပြန်သုံးပြီး မြင်ကွင်း၊ effect များနှင့် status bar ကို ဒီဇင်ဘာလအတွက် အသစ်တည်ဆောက်ခဲ့ပါသည်။',
+          'Open source အဖြစ် ထုတ်ဝေရန် Git မသိမ်းသော settings file၊ privacy စစ်ဆေးသော CI pipeline နှင့် demo ကောင်းကင်အားလုံးကို render လုပ်သော PC simulator တို့ကို ပြင်ဆင်ခဲ့ပါသည်။',
+        ],
+        decisions: [
+          { title: 'အမှန်တကယ် illumination ပုံစံများကို pixel အဖြစ်', detail: 'ဂျပန်လမ်းဘေး illumination များတွင် ရွက်ကြွေသစ်ပင်ကို champagne gold LED ဖြင့် ပတ်ခြင်း၊ နှင်းကျသကဲ့သို့ အပြာ/အဖြူ မီးများ သုံးခြင်းနှင့် အလင်းဥမင် ပြုလုပ်ခြင်းတို့ ရှိပါသည်။ မြို့လေးတွင် တစ်မျိုးစီ ပါဝင်ပြီး pixel နည်းသဖြင့် အစက်ပိုထည့်မည့်အစား sparkle၊ snowfall၊ လှိုင်းစီးခြင်းစသည့် ကိုယ်ပိုင်လှုပ်ရှားမှု တစ်မျိုးစီ ပေးထားပါသည်။' },
+          { title: 'အမှန်တကယ်ကဲ့သို့ နေဝင်ချိန်တွင် မီးလင်းခြင်း', detail: 'Illumination များသည် အမှန်တကယ် နေဝင်ချိန်မှ စ၍ လင်းပါသည်။ နေ့ခင်းတွင် ရွက်ကြွေသစ်ပင်၊ အလှဆင်ပစ္စည်းများ၏ အလင်းပြန်မှုနှင့် မီးမလင်းသော ဝါယာကြိုးများကိုသာ မြင်ရပြီး နေဝင်ပြီးနောက် သစ်ပင်တွင် အရောင်စုံ မီးများ လင်းလာပါသည်။' },
+          { title: 'အမှန်တကယ် နှင်းကျမှသာ နှင်းပြခြင်း', detail: 'မြေပြင်ဖြူခြင်း၊ ခေါင်မိုးနှင့် သစ်ပင်ပေါ်ရှိ နှင်း၊ တောင်ထိပ်နှင်းနှင့် snowman တို့သည် Open-Meteo က နှင်းကျသည်ဟု ပြမှသာ ပေါ်လာပါသည်။ ကြည်လင်သောညများတွင် နှင်းအစား ဖြည်းဖြည်းလွင့်တက်သော အလင်းစက်များ၊ ကြယ်များနှင့် ကြယ်ကြွေကို ပြသပါသည်။' },
+          { title: 'မျက်စိကို မထိခိုက်စေခြင်း', detail: 'အလင်းပုံစံများကို တစ်စက္ကန့် ၂ ကြိမ်သာ ပြောင်းပြီး တပြိုင်နက် မပြောင်းစေသဖြင့် မျက်နှာပြင် မလင်းပြက်ပါ။ လျှပ်စီးကို တိုတိုနှင့် ကောင်းကင်အပိုင်းတွင်သာ ပြပြီး eco mode တွင် animation ကို ရပ်ပါသည်။' },
+          { title: 'Countdown နှင့် မြန်မာပြက္ခဒိန် တွဲပြခြင်း', detail: 'Status row တွင် "XMAS IN 7 DAYS"၊ "CHRISTMAS EVE"၊ "NEW YEAR IN 5 DAYS" စသည့် countdown နှင့် မြန်မာလ၊ လဆန်း/လဆုတ် ရက်ကို ၆ စက္ကန့်တစ်ကြိမ် အလှည့်ကျ ပြသပါသည်။' },
+          { title: 'ဘေးကင်းစွာ ထုတ်ဝေခြင်း', detail: 'Wi-Fi အချက်အလက်နှင့် တည်နေရာကို Git မသိမ်းသော secrets.py တွင်သာ ထားပြီး public code တွင် နမူနာမြို့ကိုသာ သုံးပါသည်။ GitHub Actions က code ကို lint လုပ်ခြင်း၊ mpy-cross ဖြင့် compile လုပ်ခြင်း၊ secrets.py နှင့် Wi-Fi password များ commit မဖြစ်စေရန် တားဆီးခြင်း၊ Gitleaks scan နှင့် preview ပုံများ render လုပ်ခြင်းတို့ကို ပြုလုပ်ပါသည်။' },
+        ],
+        results: [
+          'အရုဏ်နှင့် နှင်းမှ မိုးကြိုးနှင့် Christmas Eve အထိ demo ကောင်းကင် ဆယ်မျိုးပါသော open-source ဒီဇင်ဘာ theme။',
+          'Device မလိုဘဲ မြင်ကွင်းကို စစ်ဆေးပြီး screenshot ရိုက်နိုင်သော Pillow အခြေခံ PC simulator။',
+          'ဒီဇိုင်းသုတေသနကို မျက်နှာပြင်ငယ်အတွက် စည်းမျဉ်းများအဖြစ် ပြောင်းလဲခြင်းနှင့် automated check များဖြင့် public repository ကို ကိုယ်ရေးအချက်အလက် ကင်းစင်အောင် ထိန်းသိမ်းခြင်းကို သင်ယူခဲ့ပါသည်။',
+        ],
+      },
+      jp: {
+        kind: '個人プロジェクト · IoT · 組み込みPython',
+        summary: 'Live Sky Clockの12月版。飾り付けたクリスマスツリー、モミの森、小さなクリスマスマーケット、日本風の冬のイルミネーションが並ぶピクセルアートの街が、実際の空・月・天気の下で動きます。',
+        liveLabel: 'GitHubで見る',
+        problem: [
+          'タザウンダイン版の次に、12月のテーマを作りたいと考えました。ただし空は絵はがきではなく、窓の外と同じであるべきです。',
+          'クリスマスの絵には雪が付きものですが、私の住む地域では12月の雪はまれです。毎日雪を描けば「ライブの空」が嘘になるため、天気を偽らずに季節感を出す必要がありました。',
+          '同時に、PSRAMのないM5Stack Coreの320×54のアニメーション領域で、毎秒約12フレームに収める必要がありました。',
+        ],
+        role: [
+          '日本の冬のイルミネーションのデザインを調べ、ツリー、小屋、マーケット、イルミネーションの街路樹、光のトンネル、郵便ポスト、買い物客、イブのそりまで、すべてをコードで描画。',
+          '天気・暦・キャンバスのエンジンは既存の時計から再利用し、風景・エフェクト・ステータス表示を12月用に作り直しました。',
+          'オープンソース公開に向けて、Git管理外の設定ファイル、個人情報をチェックするCI、全デモの空を描画するPCシミュレーターを整備。',
+        ],
+        decisions: [
+          { title: '実際のイルミネーションをピクセルで再現', detail: '日本の街路樹イルミネーションには、葉を落とした木をシャンパンゴールドのLEDで包むもの、雪のように光る青と白のもの、そして光のトンネルがあります。街にはそれぞれを一つずつ配置し、ドットを増やす代わりに、きらめき・スノーフォール・流れる波という固有の動きを与えました。' },
+          { title: '本物と同じく日没で点灯', detail: 'イルミネーションは実際の日没時刻から点灯します。昼は葉のない木、オーナメントの小さな反射、消灯した電線だけが見え、日が沈むとツリーの電飾が色を変えながら流れ、窓に明かりが灯ります。' },
+          { title: '雪は本当に降ったときだけ', detail: '白い地面、屋根や木の雪、山の雪化粧、雪だるまは、Open-Meteoが雪を報告したときだけ現れます。晴れた夜は、雪の代わりにゆっくり浮かぶ光のボケ、瞬く星、まれに流れ星が空を彩ります。' },
+          { title: '目にやさしい表示', detail: '光のパターンは1秒に2回だけ、しかも一斉には変化しないため、画面が点滅することはありません。稲妻は短く空の部分だけに表示し、エコモードではアニメーションを停止します。' },
+          { title: 'カウントダウンとミャンマー暦を両立', detail: 'ステータス行は6秒ごとに、「XMAS IN 7 DAYS」「CHRISTMAS EVE」「NEW YEAR IN 5 DAYS」などのカウントダウンと、ミャンマー暦の月と日を交互に表示します。' },
+          { title: '安心して公開できる構成', detail: 'Wi-Fi情報と位置はGit管理外のsecrets.pyだけに置き、公開コードは仮の都市を使います。GitHub Actionsで、Lint、mpy-crossによるコンパイル、secrets.pyやWi-Fi情報のコミット防止、Gitleaksスキャン、プレビュー画像の生成を自動で行います。' },
+        ],
+        results: [
+          '夜明けや雪から雷雨、クリスマスイブまで、10種類のデモの空を備えたオープンソースの12月テーマ。',
+          '実機なしで風景を確認・撮影できる、PillowベースのPCシミュレーター。',
+          'デザインの調査を小さな画面のルールに落とし込むこと、そして自動チェックで公開リポジトリから個人情報を守ることを学びました。',
+        ],
+      },
+    },
+  },
 ]
 
 export const caseStudyBySlug = (slug: string | undefined): CaseStudy | undefined =>

@@ -2,7 +2,7 @@ import PageStage from './PageStage'
 import PageTitle from './PageTitle'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Github, ExternalLink, Bot, Coffee, Globe, CloudMoon, Cpu, Code2, Zap, Star, GitBranch, ArrowUpRight } from 'lucide-react'
+import { Github, ExternalLink, Bot, Coffee, Globe, CloudMoon, Cpu, Code2, Zap, Star, GitBranch, ArrowUpRight, TreePine } from 'lucide-react'
 
 /**
  * GitHubProjects — a proper React page replacing the broken static
@@ -145,6 +145,28 @@ const REPOS: Repo[] = [
     ],
     github: 'https://github.com/johnathanMT/-live-sky-clock-m5stack_-Tazaungdaing_version',
     caseStudy: 'live-sky-clock',
+    demo: null,
+  },
+  {
+    id: 'christmas-sky-clock',
+    title: 'Christmas Sky Clock',
+    desc: 'The December edition of the Live Sky Clock — a pixel-art Christmas town with Japanese-style illuminations under the real sky.',
+    longDesc:
+      'MicroPython (UIFlow2) on a 320×240 M5Stack Core. Illuminations switch on at the real sunset, snow appears only when it really snows, and a sleigh crosses the sky on Christmas Eve. GitHub Actions lints and compiles the code with mpy-cross, scans for secrets and renders preview screenshots with a Pillow simulator.',
+    icon: TreePine,
+    category: 'IoT / Embedded',
+    status: 'live',
+    lang: 'Python',
+    langColor: '#3b82f6',
+    stack: [
+      { name: 'MicroPython', color: '#3b82f6' },
+      { name: 'M5Stack', color: '#ef4444' },
+      { name: 'UIFlow2', color: '#38bdf8' },
+      { name: 'Open-Meteo API', color: '#f59e0b' },
+      { name: 'GitHub Actions', color: '#2088ff' },
+    ],
+    github: 'https://github.com/johnathanMT/x_mas_sky_clock',
+    caseStudy: 'christmas-sky-clock',
     demo: null,
   },
   {
