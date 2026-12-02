@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
   Landmark, BookOpen, Globe2, Feather, GraduationCap, ScrollText, Brain, Code2,
-  Network, Database, ClipboardCheck, type LucideIcon,
+  Network, Database, ClipboardCheck, BadgeCheck, ExternalLink, type LucideIcon,
 } from 'lucide-react'
 import JourneyCrosslink from './JourneyCrosslink'
 import { SITE } from '../config/site'
@@ -122,6 +122,90 @@ const CURRICULUM: Curriculum[] = [
 
 const NCC_TRACKS = CURRICULUM.filter((c) => c.ncc)
 const OTHER_TRACKS = CURRICULUM.filter((c) => !c.ncc)
+
+/** Certificates with a public verification page: the card links straight to the issuer's record. */
+interface Certificate {
+  title: string; issuer: string; platform: string; date: string
+  credentialId: string; verifyUrl: string; image: string; skills: string[]
+}
+
+const CERTIFICATES: Certificate[] = [
+  {
+    title: 'Develop Generative AI Applications: Get Started',
+    issuer: 'IBM', platform: 'Coursera', date: 'Dec 2026',
+    credentialId: '76CTDX3OY9XD',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/76CTDX3OY9XD',
+    image: 'Myweb_photo/cert-ibm-develop-genai-apps.webp',
+    skills: ['Generative AI', 'LangChain', 'Prompt templates', 'Chains & agents'],
+  },
+]
+
+function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: i * 0.08 }}
+      className="group flex flex-col overflow-hidden rounded-2xl border backdrop-blur-md sm:flex-row"
+      style={{ borderColor: `${GOLD}44`, background: 'linear-gradient(160deg, rgba(28,28,40,0.55), rgba(18,16,22,0.6))' }}
+    >
+      <a
+        href={cert.verifyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Verify ${cert.title} on ${cert.platform} (opens in a new tab)`}
+        className="relative block shrink-0 bg-white p-2 sm:w-72"
+      >
+        <img
+          src={SITE.asset(cert.image)}
+          alt={`${cert.issuer} course certificate: ${cert.title}, awarded to Myo Thant Naing, ${cert.date}`}
+          width={1159}
+          height={890}
+          className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+        <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-emerald-400">
+          <BadgeCheck size={14} aria-hidden /> Verified by {cert.platform}
+        </p>
+        <h3 className="mt-1.5 text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
+        <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · {cert.date}</p>
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills covered">
+          {cert.skills.map((s) => (
+            <li key={s} className="rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wider"
+              style={{ borderColor: `${GOLD}55`, color: GOLD }}>{s}</li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+          <a
+            href={cert.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#18140e] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            style={{ background: GOLD, outlineColor: GOLD }}
+          >
+            Verify credential <ExternalLink size={14} aria-hidden />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={SITE.asset(cert.image)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-[#e8dcc0] underline-offset-2 hover:underline"
+          >
+            View certificate
+          </a>
+          <p className="w-full text-[11px] text-[#cfc4ad]/55">
+            Credential ID <span className="select-all font-mono text-[#cfc4ad]/80">{cert.credentialId}</span>
+          </p>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
 
 interface Assignment { icon: LucideIcon; title: string; desc: string; module: string }
 
@@ -326,6 +410,11 @@ export default function StudyingLibrary() {
             <CurriculumCard key={c.title} item={c} i={i}
               wide={OTHER_TRACKS.length % 2 === 1 && i === OTHER_TRACKS.length - 1} />
           ))}
+        </div>
+
+        <h3 id="certificates" className="mb-5 scroll-mt-24 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Verified certificates</h3>
+        <div className="mb-14 grid gap-5">
+          {CERTIFICATES.map((c, i) => <CertificateCard key={c.credentialId} cert={c} i={i} />)}
         </div>
 
         <h3 className="mb-5 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Reading room shelves</h3>
