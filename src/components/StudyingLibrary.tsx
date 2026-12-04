@@ -8,6 +8,9 @@ import {
 } from 'lucide-react'
 import JourneyCrosslink from './JourneyCrosslink'
 import { SITE } from '../config/site'
+import {
+  CERTIFICATES_NEWEST_FIRST, IBM_CERT_COUNT, IBM_RAG_PROGRAMME, formatCertDate, type Certificate,
+} from '../data/certificates'
 
 /**
  * StudyingLibrary — Dark Academia reading room for NCC, IBM AI, and self-study tracks.
@@ -19,7 +22,8 @@ const GOLD = '#c8a04a'
 interface Stat { value: string; label: string }
 const STATS: Stat[] = [
   { value: 'L5', label: 'NCC Diploma (L4 complete)' },
-  { value: '3+', label: 'Certificates Earned' },
+  // Derived from data/certificates.ts so it stays correct as certificates are added.
+  { value: String(IBM_CERT_COUNT), label: 'IBM course certificates' },
   { value: '500+', label: 'Coding Hours' },
 ]
 
@@ -30,7 +34,9 @@ const NCC_ASSESSMENT = 'Rigorous UK-standard curriculum evaluated through practi
 
 interface Curriculum {
   /** 0–100, or undefined for a course just under way (shows "Studying now" instead of a bar). */
-  icon: LucideIcon; tag: string; title: string; school: string; progress?: number
+  icon: LucideIcon; tag: string; title: string; school?: string; progress?: number
+  /** A track on hold: shows a "Paused" note instead of a progress bar, and no pulsing dots. */
+  paused?: boolean
   /** NCC diplomas render as their own row, followed by the assessment note. */
   ncc?: boolean
   /** public/ path of an institution logo, shown on a white plate instead of the icon. */
@@ -97,9 +103,8 @@ const CURRICULUM: Curriculum[] = [
     ],
   },
   {
-    icon: Brain, tag: 'Professional Cert', title: 'IBM AI Developer Professional',
-    school: 'Coursera Plus',
-    progress: 65, accent: GOLD,
+    icon: Brain, tag: 'Professional Cert', title: 'IBM AI Developer Professional Certificate (paused)',
+    paused: true, accent: GOLD,
     modules: [
       { name: 'Python for AI', status: 'done' },
       { name: 'AI Fundamentals', status: 'done' },
@@ -123,24 +128,36 @@ const CURRICULUM: Curriculum[] = [
 const NCC_TRACKS = CURRICULUM.filter((c) => c.ncc)
 const OTHER_TRACKS = CURRICULUM.filter((c) => !c.ncc)
 
-/** Certificates with a public verification page: the card links straight to the issuer's record. */
-interface Certificate {
-  title: string; issuer: string; platform: string; date: string
-  credentialId: string; verifyUrl: string; image: string; skills: string[]
+// Certificates live in data/certificates.ts (shared with the stat and the chat assistant).
+
+/** "In progress: <programme> (n/total)" bar shown above the certificate cards. */
+function ProgrammeProgress() {
+  const p = IBM_RAG_PROGRAMME
+  return (
+    <div className="mb-5 rounded-2xl border p-5 sm:p-6"
+      style={{ borderColor: `${GOLD}44`, background: 'linear-gradient(160deg, rgba(48,38,22,0.82), rgba(18,16,22,0.82))' }}>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
+        <p className="text-[#f3ead6]/90">
+          <span className="text-[11px] uppercase tracking-[0.2em]" style={{ color: GOLD }}>In progress:</span>{' '}
+          {p.title}
+        </p>
+        <span className="text-xs text-[#cfc4ad]/80">{p.completed}/{p.total} courses</span>
+      </div>
+      <div
+        role="progressbar"
+        aria-label={`${p.title} progress`}
+        aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.completed}
+        aria-valuetext={`${p.completed} of ${p.total} courses completed`}
+        className="h-1.5 overflow-hidden rounded-full bg-white/10"
+      >
+        <div className="h-full rounded-full" style={{ width: `${(p.completed / p.total) * 100}%`, background: GOLD }} />
+      </div>
+    </div>
+  )
 }
 
-const CERTIFICATES: Certificate[] = [
-  {
-    title: 'Develop Generative AI Applications: Get Started',
-    issuer: 'IBM', platform: 'Coursera', date: 'Dec 2026',
-    credentialId: '76CTDX3OY9XD',
-    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/76CTDX3OY9XD',
-    image: 'Myweb_photo/cert-ibm-develop-genai-apps.webp',
-    skills: ['Generative AI', 'LangChain', 'Prompt templates', 'Chains & agents'],
-  },
-]
-
 function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
+  const date = formatCertDate(cert.date)
   return (
     <motion.article
       initial={{ opacity: 0, y: 22 }}
@@ -159,9 +176,9 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
       >
         <img
           src={SITE.asset(cert.image)}
-          alt={`${cert.issuer} course certificate: ${cert.title}, awarded to Myo Thant Naing, ${cert.date}`}
-          width={1159}
-          height={890}
+          alt={`${cert.issuer} course certificate: ${cert.title}, awarded to Myo Thant Naing, ${date}`}
+          width={cert.width}
+          height={cert.height}
           className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
           loading="lazy"
           decoding="async"
@@ -172,7 +189,7 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
           <BadgeCheck size={14} aria-hidden /> Verified by {cert.platform}
         </p>
         <h3 className="mt-1.5 text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
-        <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · {cert.date}</p>
+        <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · <time dateTime={cert.date}>{date}</time></p>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills covered">
           {cert.skills.map((s) => (
             <li key={s} className="rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wider"
@@ -263,9 +280,9 @@ function CurriculumCard({ item, i, wide = false }: { item: Curriculum; i: number
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em]" style={{ color: item.accent }}>{item.tag}</p>
           <h3 className="mt-1 text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{item.title}</h3>
-          <p className="mt-1 text-xs text-[#cfc4ad]/60">{item.school}</p>
+          {item.school && <p className="mt-1 text-xs text-[#cfc4ad]/60">{item.school}</p>}
         </div>
-        {item.logo ? (
+        {item.logo && item.school ? (
           <span className="flex h-12 shrink-0 items-center rounded-xl bg-white px-2.5 shadow-sm" style={{ border: `1px solid ${item.accent}55` }}>
             <img src={SITE.asset(item.logo)} alt={item.school.split(' · ')[0]} className="h-8 w-auto max-w-[120px] object-contain" loading="lazy" decoding="async" />
           </span>
@@ -279,7 +296,8 @@ function CurriculumCard({ item, i, wide = false }: { item: Curriculum; i: number
       <ul className="mb-5 space-y-2">
         {item.modules.map((m) => (
           <li key={m.name} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#cfc4ad]/80">
-            <span className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[m.status]}`} />
+            {/* A paused track has nothing in progress, so its "active" module gets a still dot. */}
+            <span className={`h-2 w-2 shrink-0 rounded-full ${item.paused && m.status === 'active' ? 'bg-amber-400/70' : STATUS_DOT[m.status]}`} />
             {m.name}
             {m.handsOn && (
               <span className="whitespace-nowrap rounded-full border px-2 py-px text-[10px] uppercase tracking-wider"
@@ -292,7 +310,12 @@ function CurriculumCard({ item, i, wide = false }: { item: Curriculum; i: number
       </ul>
 
       <div className="mt-auto">
-        {item.progress === undefined ? (
+        {item.paused ? (
+          <p className="flex items-center gap-2 text-xs text-[#cfc4ad]/70">
+            <span className="h-2 w-2 rounded-full bg-gray-500/60" />
+            Paused
+          </p>
+        ) : item.progress === undefined ? (
           <p className="flex items-center gap-2 text-xs" style={{ color: item.accent }}>
             <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: item.accent }} />
             Studying now · {item.modules.length} modules
@@ -413,8 +436,9 @@ export default function StudyingLibrary() {
         </div>
 
         <h3 id="certificates" className="mb-5 scroll-mt-24 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Verified certificates</h3>
+        <ProgrammeProgress />
         <div className="mb-14 grid gap-5">
-          {CERTIFICATES.map((c, i) => <CertificateCard key={c.credentialId} cert={c} i={i} />)}
+          {CERTIFICATES_NEWEST_FIRST.map((c, i) => <CertificateCard key={c.credentialId} cert={c} i={i} />)}
         </div>
 
         <h3 className="mb-5 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Reading room shelves</h3>
