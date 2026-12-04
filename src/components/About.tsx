@@ -6,6 +6,7 @@ import { useCyberReveal } from '../hooks/useCyberReveal'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail, MapPin } from 'lucide-react'
 import SkillWeb from './SkillWeb'
+import CertificateHighlights from './CertificateHighlights'
 
 /** Cloudinary portrait: the whole photo, uncropped, resized server-side (the original is 4032×3024). */
 const portrait = (url: string): string =>
@@ -197,6 +198,9 @@ export default function About({ lang = 'en' }: AboutProps) {
 
           <ZRule />
         </div>
+
+        {/* Verified certificates — directly above Core Competencies */}
+        <CertificateHighlights />
 
         {/* Skills — glowing glass chips */}
         <div data-reveal>
