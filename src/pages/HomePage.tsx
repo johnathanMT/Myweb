@@ -19,7 +19,7 @@ const DESTINATIONS: Destination[] = [
   { to: '/lab',       title: 'Techno Science Lab', blurb: 'Algorithms, agentic AI, qubits and antimatter — interactive.',   Icon: FlaskConical, tone: 'amber' },
   { to: '/gallery',   title: 'Gallery',            blurb: 'Moments from the lab and life in Japan, season by season.',      Icon: Images, tone: 'rose' },
   { to: '/exploring', title: 'Exploring',          blurb: 'Curiosities, articles, travel chronicles and the visitor globe.', Icon: Telescope, tone: 'sky' },
-  { to: 'https://vedin.myothant.dev', title: 'Vedin',   blurb: 'Vedic astrology platform — computed charts and readings.',       Icon: Orbit, tone: 'indigo' },
+  { to: 'https://bhoneminthikedin.com', title: 'Vedin',   blurb: 'Vedic astrology platform — computed charts and readings.',       Icon: Orbit, tone: 'indigo' },
   { to: '/sanctuary', title: 'Sanctuary',          blurb: 'An immersive 3D world of farewell memories.',                     Icon: TreePine, tone: 'teal' },
   { to: '/github',    title: 'GitHub',             blurb: 'Open-source repositories, pulled live.',                          Icon: Github, tone: 'silver' },
 ]

@@ -23,7 +23,7 @@ const Remembrance = lazy(() => import('./components/Remembrance'))
 const SanctuaryAdmin = lazy(() => import('./components/SanctuaryAdmin'))
 const FarewellRSVP = lazy(() => import('./components/FarewellRSVP'))
 // NOTE: the Vedin / Jyotish astrology app now lives in its own repository:
-// https://vedin.myothant.dev
+// https://bhoneminthikedin.com
 // Its routes (/jyotish, /research, /algorithms, /vedin-admin) and all its
 // components have been removed from this portfolio to cut bundle size.
 

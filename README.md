@@ -197,7 +197,7 @@ with category, status, language and stack tags, plus links to source, demo and c
 | `/gallery` | Photo collection, a highlight video reel, and an infinite marquee of Myanmar's twelve monthly festivals |
 | `/sanctuary` | A full-screen 3D world (React Three Fiber) where colleagues leave farewell memories |
 | `/python`, `/studying`, `/bibliography` | Journey hubs: Python automation, study library, and a timeline from Myanmar to Japan |
-| `vedin.myothant.dev` | The Vedic astrology platform, now in its own repository |
+| `bhoneminthikedin.com` | The Vedic astrology platform, now in its own repository |
 | `public/*.html` | Static long-form pages (blog, articles, interest topics) served alongside the SPA |
 
 A few private routes (admin and invitation pages) are excluded from search engines with `noindex`.

@@ -30,7 +30,7 @@ const NAV_LINKS: NavItem[] = [
   { key: 'stack', to: '/stack' },
   { key: 'gallery', to: '/gallery' },
   { key: 'exploring', to: '/exploring' },
-  { key: 'jyotish', href: 'https://vedin.myothant.dev' },   // Vedin astrology app (separate repo)
+  { key: 'jyotish', href: 'https://bhoneminthikedin.com' },   // Vedin astrology app (separate repo)
   { key: 'sanctuary', to: '/sanctuary' },                     // full-screen immersive route
   { key: 'blog', href: blogPath },
 ]

@@ -76,7 +76,7 @@ export const CLIENT_PROJECTS: ClientProject[] = [
   {
     id: 'vedin',
     name: 'Vedin — Vedic Astrology Platform',
-    url: 'https://vedin.myothant.dev',
+    url: 'https://bhoneminthikedin.com',
     thumb: 'projects/vedin-site.webp',
     kind: 'Full-stack product · AI · Astrology',
     description:

@@ -348,7 +348,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'vedin',
     name: 'Vedin — Vedic Astrology Platform',
-    liveUrl: 'https://vedin.myothant.dev',
+    liveUrl: 'https://bhoneminthikedin.com',
     thumb: 'projects/vedin-site.webp',
     stack: ['React 19', 'TypeScript', 'TanStack Query', 'ASP.NET Core 8', 'EF Core · MySQL', 'Swiss Ephemeris', 'Google Gemini', 'QuestPDF', 'Docker'],
     architecture: ['React 19 SPA (Vite) · TanStack Query', 'ASP.NET Core 8 API · JWT', 'Swiss Ephemeris engine + chart cache', 'Gemini reading pipeline (5 steps)', 'MySQL · QuestPDF · Cloudinary'],
@@ -370,7 +370,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           { title: 'A strict three-layer back end', detail: 'Controller → Service → Repository, with FluentValidation, a standard response envelope and a provider-abstracted chat model, so features stay consistent and the AI provider can be swapped without touching business logic.' },
         ],
         results: [
-          'Live at vedin.myothant.dev — front end on Vercel, API in Docker on Render.',
+          'Live at bhoneminthikedin.com — front end on Vercel, API in Docker on Render.',
           'Includes a research module that tests astrological claims against base rates with permutation tests, rather than taking them on faith.',
           'Extracted from this portfolio into its own front-end and back-end repositories as it grew into a standalone product.',
           'My deepest project to date: astronomical calculation, multi-step LLM orchestration, background processing and PDF generation in one system.',
@@ -393,7 +393,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           { title: 'တင်းကျပ်သော အလွှာသုံးလွှာ backend', detail: 'Controller → Service → Repository ဖွဲ့စည်းပုံကို FluentValidation၊ စံသတ်မှတ်ထားသော response ပုံစံနှင့် provider ကို abstract လုပ်ထားသော chat model တို့ဖြင့် ပေါင်းစပ်ထားသဖြင့် feature များ တသမတ်တည်းရှိပြီး business logic ကို မထိဘဲ AI provider ကို ပြောင်းလဲနိုင်ပါသည်။' },
         ],
         results: [
-          'vedin.myothant.dev တွင် လည်ပတ်နေပါသည် — front end ကို Vercel တွင်၊ API ကို Render ပေါ်ရှိ Docker တွင် run ထားပါသည်။',
+          'bhoneminthikedin.com တွင် လည်ပတ်နေပါသည် — front end ကို Vercel တွင်၊ API ကို Render ပေါ်ရှိ Docker တွင် run ထားပါသည်။',
           'ဗေဒင်ဆိုင်ရာ ယူဆချက်များကို အလွယ်တကူ လက်မခံဘဲ base rate များနှင့် permutation test များဖြင့် စစ်ဆေးသော research module ပါဝင်ပါသည်။',
           'သီးခြား product တစ်ခုအဖြစ် ကြီးထွားလာသဖြင့် ဤ portfolio မှ ခွဲထုတ်ကာ ကိုယ်ပိုင် front-end နှင့် back-end repository များအဖြစ် ပြောင်းရွှေ့ခဲ့ပါသည်။',
           'နက္ခတ္တဗေဒ တွက်ချက်မှု၊ အဆင့်များစွာပါ LLM orchestration၊ background processing နှင့် PDF ထုတ်လုပ်ခြင်းတို့ကို system တစ်ခုတည်းတွင် ပေါင်းစပ်ထားသော ယနေ့အထိ အနက်ရှိုင်းဆုံး project ဖြစ်ပါသည်။',
@@ -416,7 +416,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           { title: '厳格な3層構造のバックエンド', detail: 'Controller → Service → Repository の構成に、FluentValidation、統一レスポンス形式、プロバイダを抽象化したチャットモデルを組み合わせ、機能の一貫性を保ちつつ、ビジネスロジックに触れずにAIプロバイダを切り替えられます。' },
         ],
         results: [
-          'vedin.myothant.dev で公開中 — フロントエンドはVercel、APIはRender上のDockerで稼働。',
+          'bhoneminthikedin.com で公開中 — フロントエンドはVercel、APIはRender上のDockerで稼働。',
           '占星術の主張を鵜呑みにせず、ベースレートと並べ替え検定(permutation test)で検証するリサーチモジュールを搭載。',
           'プロダクトとして成長したため、このポートフォリオから独立したフロントエンド・バックエンドのリポジトリへ分離しました。',
           '天文計算、多段階のLLMオーケストレーション、バックグラウンド処理、PDF生成を一つのシステムに統合した、これまでで最も奥行きのあるプロジェクトです。',
