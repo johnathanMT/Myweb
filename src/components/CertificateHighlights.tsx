@@ -10,7 +10,7 @@ import {
  * CertificateHighlights — compact "Verified certificates" strip for the About page,
  * shown above Core Competencies. Reads only from data/certificates.ts (newest first).
  *
- * Two cards side by side at every width (they fit at 360px). Each card lifts on
+ * Two cards side by side on phones and tablets (they fit at 360px), three from lg up. Each card lifts on
  * hover, on press and while anything inside it has keyboard focus; with reduced
  * motion it only strengthens the border and glow. Colours come from the theme
  * variables, so light mode follows automatically.
@@ -26,7 +26,7 @@ export default function CertificateHighlights() {
         {p.title} — {p.completed} of {p.total} courses
       </p>
 
-      <ul className="mt-6 grid max-w-4xl grid-cols-2 gap-3 sm:gap-5">
+      <ul className="mt-6 grid max-w-4xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {CERTIFICATES_NEWEST_FIRST.map((c) => (
           <li key={c.credentialId} className="min-w-0">
             <CertCard cert={c} />
@@ -65,7 +65,18 @@ function CertCard({ cert }: { cert: Certificate }) {
       }`}
       style={{ borderLeft: '3px solid rgb(var(--accent))' }}
     >
-      <div className="bg-white p-1.5 sm:p-2" style={{ aspectRatio: `${cert.width} / ${cert.height}` }}>
+      <div className="relative bg-white p-1.5 sm:p-2" style={{ aspectRatio: `${cert.width} / ${cert.height}` }}>
+        {cert.badge && (
+          <img
+            src={SITE.asset(cert.badge)}
+            alt={`${cert.issuer} digital badge: ${cert.title}`}
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
+            className="absolute bottom-1 right-1 z-10 h-9 w-9 drop-shadow-md sm:bottom-2 sm:right-2 sm:h-12 sm:w-12"
+          />
+        )}
         {broken ? (
           <div className="grid h-full w-full place-items-center rounded-md bg-surface text-accent">
             <BadgeCheck size={28} strokeWidth={1.4} aria-hidden />

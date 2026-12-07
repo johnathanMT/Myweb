@@ -188,8 +188,23 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
         <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-emerald-400">
           <BadgeCheck size={14} aria-hidden /> Verified by {cert.platform}
         </p>
-        <h3 className="mt-1.5 text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
-        <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · <time dateTime={cert.date}>{date}</time></p>
+        <div className="mt-1.5 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
+            <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · <time dateTime={cert.date}>{date}</time></p>
+          </div>
+          {cert.badge && (
+            <img
+              src={SITE.asset(cert.badge)}
+              alt={`${cert.issuer} digital badge: ${cert.title}`}
+              width={64}
+              height={64}
+              className="h-16 w-16 shrink-0 drop-shadow-md"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+        </div>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills covered">
           {cert.skills.map((s) => (
             <li key={s} className="rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wider"

@@ -19,6 +19,8 @@ export interface Certificate {
   /** Intrinsic image size, so the card reserves space before the image loads. */
   width: number
   height: number
+  /** Optional digital badge (square, path inside public/), shown beside the certificate. */
+  badge?: string
   skills: string[]
 }
 
@@ -39,12 +41,21 @@ export const CERTIFICATES: Certificate[] = [
     image: 'Myweb_photo/cert-ibm-build-rag-apps.webp', width: 1200, height: 927,
     skills: ['Retrieval-Augmented Generation (RAG)', 'LlamaIndex'],
   },
+  {
+    title: 'Vector Databases for RAG: An Introduction',
+    issuer: 'IBM', platform: 'Coursera', date: '2026-12-07',
+    credentialId: 'IWS3P3EVWYI1',
+    verifyUrl: 'https://coursera.org/verify/IWS3P3EVWYI1',
+    image: 'Myweb_photo/cert-ibm-vector-db-rag.webp', width: 1200, height: 927,
+    badge: 'Myweb_photo/badge-ibm-vector-db-rag.webp',
+    skills: ['Vector Databases', 'ChromaDB', 'Embeddings', 'Similarity Search', 'Retrieval-Augmented Generation (RAG)'],
+  },
 ]
 
 /** The professional certificate these courses count towards (in progress). */
 export const IBM_RAG_PROGRAMME = {
   title: 'IBM RAG and Agentic AI Professional Certificate',
-  completed: 2,
+  completed: 3,
   total: 10,
 } as const
 
