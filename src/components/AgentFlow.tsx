@@ -13,22 +13,22 @@ interface FlowNode { id: string; label: string; Icon: LucideIcon; color: string 
 const NODES: FlowNode[] = [
   { id: 'plan', label: 'Plan', Icon: Brain, color: 'rgb(var(--jade))' },
   { id: 'tool', label: 'Call Tool', Icon: Wrench, color: 'rgb(var(--accent-light))' },
-  { id: 'observe', label: 'Observe', Icon: Eye, color: '#d4af37' },
+  { id: 'observe', label: 'Observe', Icon: Eye, color: 'rgb(var(--accent))' },
   { id: 'reflect', label: 'Reflect', Icon: Sparkles, color: 'rgb(var(--jade-light))' },
 ]
 
 interface ScriptStep { node: number; log: string }
 // One scripted run of the loop (2 iterations, then Answer).
 const SCRIPT: ScriptStep[] = [
-  { node: 0, log: '🧠 plan: break "compare GPUs for training" into sub-tasks' },
-  { node: 1, log: '🔧 tool: web_search("RTX 4090 vs A100 throughput")' },
-  { node: 2, log: '👁 observe: 5 sources · 2 benchmarks parsed' },
-  { node: 3, log: '✨ reflect: missing price/availability → loop again' },
-  { node: 0, log: '🧠 plan: fetch current cloud pricing' },
-  { node: 1, log: '🔧 tool: get_pricing("A100", region="asia")' },
-  { node: 2, log: '👁 observe: $1.10/hr spot · in-stock' },
-  { node: 3, log: '✨ reflect: enough evidence → finalize' },
-  { node: -1, log: '✅ answer: A100 wins for large models; 4090 best $/throughput for solo dev' },
+  { node: 0, log: 'plan: break "compare GPUs for training" into sub-tasks' },
+  { node: 1, log: 'tool: web_search("RTX 4090 vs A100 throughput")' },
+  { node: 2, log: 'observe: 5 sources · 2 benchmarks parsed' },
+  { node: 3, log: 'reflect: missing price/availability → loop again' },
+  { node: 0, log: 'plan: fetch current cloud pricing' },
+  { node: 1, log: 'tool: get_pricing("A100", region="asia")' },
+  { node: 2, log: 'observe: $1.10/hr spot · in-stock' },
+  { node: 3, log: 'reflect: enough evidence → finalize' },
+  { node: -1, log: 'answer: A100 wins for large models; 4090 best $/throughput for solo dev' },
 ]
 
 export default function AgentFlow() {
@@ -57,9 +57,8 @@ export default function AgentFlow() {
 
   return (
     <section id="agent" ref={viewRef} className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-jade">// AGENTIC AI</p>
-        <h2 className="signature-section-title mt-4 text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <h2 className="signature-section-title mt-4 text-white">
           <Brain className="text-accent-light" size={30} /> How an <span className="text-accent-light">AI agent</span> thinks
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-gray-400">
@@ -84,7 +83,7 @@ export default function AgentFlow() {
               <div key={n.id} className="flex items-center gap-2 sm:gap-3">
                 <div className="flex flex-col items-center gap-2">
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl border transition-all duration-300 sm:h-20 sm:w-20"
-                    style={{ borderColor: active ? n.color : 'rgb(255 255 255 / 0.10)', background: active ? `color-mix(in srgb, ${n.color} 16%, transparent)` : 'rgb(255 255 255 / 0.02)', boxShadow: active ? `0 0 24px color-mix(in srgb, ${n.color} 55%, transparent)` : 'none', transform: active ? 'translateY(-3px)' : 'none' }}>
+                    style={{ borderColor: active ? n.color : 'rgb(255 255 255 / 0.10)', background: active ? `color-mix(in srgb, ${n.color} 16%, transparent)` : 'rgb(255 255 255 / 0.02)' }}>
                     <n.Icon size={26} style={{ color: active ? n.color : '#6b7280' }} />
                   </div>
                   <span className="font-mono text-[11px]" style={{ color: active ? n.color : '#6b7280' }}>{n.label}</span>
@@ -99,10 +98,10 @@ export default function AgentFlow() {
           <span className="mx-1 font-mono text-xs text-gray-600">⟳</span>
           <div className="flex flex-col items-center gap-2">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl border transition-all duration-300 sm:h-20 sm:w-20"
-              style={{ borderColor: answering ? '#d4af37' : 'rgb(255 255 255 / 0.10)', background: answering ? 'color-mix(in srgb, #d4af37 16%, transparent)' : 'rgb(255 255 255 / 0.02)', boxShadow: answering ? '0 0 24px rgba(212,175,55,0.55)' : 'none' }}>
-              <CheckCircle2 size={26} style={{ color: answering ? '#d4af37' : '#6b7280' }} />
+              style={{ borderColor: answering ? 'rgb(var(--accent))' : 'rgb(255 255 255 / 0.10)', background: answering ? 'color-mix(in srgb, rgb(var(--accent)) 16%, transparent)' : 'rgb(255 255 255 / 0.02)' }}>
+              <CheckCircle2 size={26} style={{ color: answering ? 'rgb(var(--accent))' : '#6b7280' }} />
             </div>
-            <span className="font-mono text-[11px]" style={{ color: answering ? '#d4af37' : '#6b7280' }}>Answer</span>
+            <span className="font-mono text-[11px]" style={{ color: answering ? 'rgb(var(--accent))' : '#6b7280' }}>Answer</span>
           </div>
         </div>
 

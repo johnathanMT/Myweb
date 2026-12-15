@@ -1,152 +1,34 @@
-/* GATEWAY — homepage hero: golden neural field backdrop + editorial copy. */
-.nah {
-  --nah-bg: 7 7 10;
-  --nah-ink: 250 247 240;
-  --nah-soft: 196 189 175;
-  --nah-mark: 229 184 75;
-  --nah-line: 255 242 178;
-  display: flex;
-  min-height: 100svh;
-  align-items: center;
-  overflow: hidden;
-}
-
-html[data-theme="light"] .nah {
-  --nah-bg: 249 247 241;
-  --nah-ink: 24 20 14;
-  --nah-soft: 84 75 60;
-  --nah-mark: 154 107 22;
-  --nah-line: 60 42 10;
-}
-
-/* the mask melts the stage into whatever page colour follows */
-.nah-stage {
-  position: absolute;
-  inset: -56px 0 0;   /* spare room above, for the scroll drift (Gateway's artDrift) */
-  pointer-events: none;
-  background:
-    radial-gradient(70% 80% at 85% 30%, rgb(212 175 55 / 0.11), transparent 70%),
-    radial-gradient(70% 60% at 30% 100%, rgb(184 134 11 / 0.1), transparent 70%),
-    rgb(var(--nah-bg));
-  -webkit-mask-image: linear-gradient(#000 86%, transparent);
-  mask-image: linear-gradient(#000 86%, transparent);
-}
-
-.nah-canvas { position: absolute; inset: 0; height: 100%; width: 100%; }
-
-/* quiets the field only where the copy sits */
-.nah-veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(52% 58% at 26% 50%, rgb(var(--nah-bg) / 0.8) 20%, rgb(var(--nah-bg) / 0.46) 62%, transparent 100%);
-}
-
-.nah-copy {
-  position: relative;
-  z-index: 1;
+/* GATEWAY — homepage hero: statement left, portrait right. */
+.hero {
+  display: grid;
+  gap: 2.5rem;
   margin: 0 auto;
-  width: 100%;
-  max-width: 76rem;
-  padding: 7rem 1.25rem calc(var(--dock-space) + 2rem);
+  max-width: 72rem;
+  padding: 2.5rem 1.25rem 1.5rem;
 }
 
-/* a halo of the page colour keeps glyph edges crisp over gold lines */
-.nah-eyebrow,
-.nah-byline,
-.nah-summary { text-shadow: 0 0 6px rgb(var(--nah-bg)), 0 0 14px rgb(var(--nah-bg)), 0 0 26px rgb(var(--nah-bg)); }
-
-.nah-eyebrow {
-  font-family: "Fira Code", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  color: rgb(var(--nah-soft));
-}
+.hero-byline { display: grid; gap: 0.15rem; font-size: 0.95rem; color: rgb(var(--muted)); }
+.hero-byline strong { font-weight: 600; color: rgb(var(--fg)); }
 
 /* size, weight and tracking: .signature-hero-title */
-.nah-title {
-  margin-top: 1.5rem;
-  max-width: 13em;
-  color: rgb(var(--nah-ink));
+.hero-title { margin-top: 1.5rem; max-width: 12em; color: rgb(var(--fg)); }
+.hero-title:lang(ja), .hero-title:lang(zh) { word-break: auto-phrase; }
+.hero-title:lang(my), .hero-title:lang(ne) { max-width: 18em; }
+
+.hero-summary { margin-top: 1.5rem; max-width: 34rem; font-size: 1.1rem; line-height: 1.65; color: rgb(var(--muted)); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 4px;
+  background: rgb(var(--surface));
 }
 
-.nah-title em { font-style: normal; }
-
-.nah-title:lang(ja), .nah-title:lang(zh) { max-width: 17em; word-break: auto-phrase; }
-.nah-title:lang(my) { max-width: 22em; }
-.nah-title:lang(ne) { max-width: 20em; }
-
-.nah-byline {
-  display: grid;
-  gap: 0.3rem;
-  margin-top: 1.9rem;
-  color: rgb(var(--nah-soft));
+@media (min-width: 640px) { .hero { padding-inline: 1.5rem; } }
+@media (max-width: 899px) { .hero-photo { max-height: 26rem; object-position: 50% 22%; } }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 4rem; padding-block: 4rem 3rem; }
 }
-
-.nah-byline::before {
-  content: '';
-  width: 3rem;
-  height: 1px;
-  margin-bottom: 0.7rem;
-  background: rgb(var(--nah-mark));
-  transform-origin: left;
-  animation: lux-rule 0.65s var(--lux-ease) 0.2s backwards;
-}
-
-.nah-byline strong { font-size: 1.1rem; font-weight: 600; color: rgb(var(--nah-ink)); }
-
-.nah-summary {
-  margin-top: 1.4rem;
-  max-width: 38rem;
-  font-size: 1.06rem;
-  line-height: 1.7;
-  color: rgb(var(--nah-soft));
-}
-
-.nah-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.2rem; }
-
-.nah-btn {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.6rem;
-  border-radius: 0.65rem;
-  border: 1px solid transparent;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.nah-btn.is-primary { background: rgb(var(--nah-ink)); color: rgb(var(--nah-bg)); }
-.nah-btn.is-primary:hover { background: rgb(var(--nah-ink) / 0.88); }
-.nah-btn.is-line { border-color: rgb(var(--nah-mark) / 0.45); background: rgb(var(--nah-bg) / 0.78); color: rgb(var(--nah-ink)); }
-.nah-btn.is-line:hover { border-color: rgb(var(--nah-mark)); }
-.nah-btn:focus-visible { outline: 2px solid rgb(var(--nah-mark)); outline-offset: 3px; }
-
-@media (max-width: 639px) {
-  .nah-cta { flex-direction: column; }
-  .nah-eyebrow { font-size: 0.66rem; letter-spacing: 0.14em; }
-  /* light touch: the lattice must stay visible behind the copy on phones */
-  .nah-veil { background: radial-gradient(90% 34% at 40% 54%, rgb(var(--nah-bg) / 0.5) 30%, rgb(var(--nah-bg) / 0.24) 70%, transparent 100%); }
-  /* compact rhythm: both buttons clear the dock on a 390×844 screen */
-  .nah-copy { padding-top: 5rem; padding-bottom: calc(var(--dock-space) + 0.75rem); }
-  .nah-title { margin-top: 1rem; }
-  .nah-byline { margin-top: 1.15rem; gap: 0.15rem; }
-  .nah-byline::before { margin-bottom: 0.45rem; }
-  .nah-summary { margin-top: 0.9rem; font-size: 1rem; line-height: 1.55; }
-  .nah-cta { margin-top: 1.4rem; gap: 0.65rem; }
-}
-
-/* wide tracking breaks up Burmese and Devanagari clusters */
-.nah-eyebrow:lang(my), .nah-eyebrow:lang(ne) { font-size: 0.8rem; letter-spacing: 0.02em; }
-
-@media (min-width: 640px) {
-  .nah-copy { padding-inline: 1.5rem; }
-}
-
-/* the sci-fi HUD readouts step back while the hero is on screen */
-.hud { transition: opacity 0.4s ease; }
-.hero-live .hud { opacity: 0; }
-
-@media (prefers-reduced-motion: reduce) { .nah-byline::before { animation: none; } }

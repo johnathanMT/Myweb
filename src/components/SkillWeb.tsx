@@ -8,7 +8,7 @@ import { SKILLS, SKILL_SECTORS, type TechSkill } from '../data/content'
  *
  * md+: a square stage. Six sectors radiate from a "Core Stack" hub, four skill
  * nodes each (two on an inner ring, two on an outer ring), tied together by the
- * sector's colourful threads in one SVG (viewBox 0–100, so node positions
+ * sector's threads in one SVG (viewBox 0–100, so node positions
  * are plain percentages). Hovering or focusing a node lights its sector and
  * shows the case studies that prove it.
  * Phones: the web would be too small to read, so each sector becomes a card.
@@ -23,7 +23,7 @@ const OUTER_SPREAD = 19
 const rad = (deg: number) => (deg * Math.PI) / 180
 const point = (r: number, deg: number) => ({ x: 50 + r * Math.cos(rad(deg)), y: 50 + r * Math.sin(rad(deg)) })
 
-interface PlacedNode { skill: TechSkill; x: number; y: number; sector: number; color: string }
+interface PlacedNode { skill: TechSkill; x: number; y: number; sector: number }
 
 /** Lay every tech skill onto the web: sector k is centred at -90° + 60°·k (clockwise from the top). */
 function layout(): { nodes: PlacedNode[]; threads: [PlacedNode | 'hub', PlacedNode, number][] } {
@@ -36,7 +36,7 @@ function layout(): { nodes: PlacedNode[]; threads: [PlacedNode | 'hub', PlacedNo
       point(INNER_R, c - INNER_SPREAD), point(INNER_R, c + INNER_SPREAD),
       point(OUTER_R, c - OUTER_SPREAD), point(OUTER_R, c + OUTER_SPREAD),
     ]
-    const placed = members.slice(0, 4).map((skill, i) => ({ skill, ...slots[i], sector: k, color: sec.color }))
+    const placed = members.slice(0, 4).map((skill, i) => ({ skill, ...slots[i], sector: k }))
     nodes.push(...placed)
     const [a, b, c2, d] = placed
     if (a) threads.push(['hub', a, k])
@@ -57,19 +57,15 @@ function NodeMark({ skill, size }: { skill: TechSkill; size: 'web' | 'chip' }) {
   const { Icon, logos = [], plate } = skill
   if (Icon) {
     return (
-      <span className={`grid ${box} place-items-center rounded-full`}
-        style={{ color: '#fff', background: `linear-gradient(135deg, ${skill.color}, ${skill.color}b3)`, boxShadow: `0 6px 18px -6px ${skill.color}` }}>
+      <span className={`grid ${box} place-items-center rounded-full border border-fg/15 bg-card text-fg`}
+        >
         <Icon size={size === 'web' ? 20 : 15} strokeWidth={1.9} aria-hidden />
       </span>
     )
   }
   return (
-    <span className={`flex ${box} items-center justify-center gap-0.5 rounded-full border`}
-      style={{
-        background: plate ? '#fff' : 'rgb(var(--card) / 0.92)',
-        borderColor: `${skill.color}66`,
-        boxShadow: `0 6px 18px -8px ${skill.color}`,
-      }}>
+    <span className={`flex ${box} items-center justify-center gap-0.5 rounded-full border border-fg/15 skill-logo`}
+      style={{ background: plate ? '#fff' : 'rgb(var(--card))' }}>
       {logos.map((src) => (
         <img key={src} src={src} alt="" className={`${logos.length > 1 ? 'h-[18px] max-w-[18px]' : img} w-auto object-contain`} loading="lazy" decoding="async" />
       ))}
@@ -103,9 +99,9 @@ export default function SkillWeb() {
             const a = from === 'hub' ? { x: 50, y: 50 } : from
             return (
               <motion.line key={i} x1={a.x} y1={a.y} x2={to.x} y2={to.y}
-                stroke={SKILL_SECTORS[k].color}
-                strokeWidth={active === k ? 0.42 : 0.24}
-                strokeOpacity={dim(k) ? 0.12 : active === k ? 0.95 : 0.5}
+                stroke={active === k ? 'rgb(var(--accent))' : 'rgb(var(--fg))'}
+                strokeWidth={active === k ? 0.3 : 0.16}
+                strokeOpacity={dim(k) ? 0.12 : active === k ? 0.9 : 0.22}
                 initial={reduce ? false : { pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: true, margin: '-80px' }}
@@ -118,8 +114,8 @@ export default function SkillWeb() {
 
         {/* hub */}
         <div className="absolute left-1/2 top-1/2 grid h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-center"
-          style={{ borderColor: 'rgb(var(--accent) / 0.45)', background: 'radial-gradient(circle, rgb(var(--accent) / 0.28), rgb(var(--card) / 0.95) 70%)', boxShadow: '0 0 40px -6px rgb(var(--accent) / 0.6)' }}>
-          <span className="font-mono text-[11px] font-bold uppercase leading-tight tracking-[0.2em] text-accent">Core<br />Stack</span>
+          style={{ borderColor: 'rgb(var(--fg))', background: 'rgb(var(--fg))' }}>
+          <span className="text-sm font-semibold leading-tight text-space">Core<br />Stack</span>
         </div>
 
         {/* sector labels, just outside the web */}
@@ -127,8 +123,8 @@ export default function SkillWeb() {
           const p = point(47.5, -90 + 60 * k)
           return (
             <span key={sec.id}
-              className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-opacity"
-              style={{ left: `${p.x}%`, top: `${p.y}%`, color: sec.color, borderColor: `${sec.color}55`, background: 'rgb(var(--card) / 0.85)', opacity: dim(k) ? 0.35 : 1 }}>
+              className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-space px-2 text-sm font-semibold text-fg transition-opacity"
+              style={{ left: `${p.x}%`, top: `${p.y}%`, opacity: dim(k) ? 0.35 : 1 }}>
               {sec.name}
             </span>
           )
@@ -160,7 +156,7 @@ export default function SkillWeb() {
             </motion.div>
             {/* hover card: full name + proof */}
             <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-1 w-max max-w-[200px] -translate-x-1/2 rounded-lg border px-2.5 py-1.5 text-center text-[11px] opacity-0 shadow-lg transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
-              style={{ borderColor: `${skill.color}66`, background: 'rgb(var(--surface) / 0.97)' }}>
+              style={{ borderColor: 'rgb(var(--fg) / 0.15)', background: 'rgb(var(--card))' }}>
               <p className="font-semibold text-fg">{skill.name}</p>
               {skill.proof && (
                 <p className="mt-0.5 flex flex-wrap justify-center gap-x-2"><span className="text-muted">Used in</span><ProofLinks skill={skill} /></p>
@@ -173,8 +169,8 @@ export default function SkillWeb() {
       {/* ── phones: one card per sector ──────────────────────────────── */}
       <div className="grid gap-3 sm:grid-cols-2 md:hidden">
         {SKILL_SECTORS.map((sec) => (
-          <div key={sec.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" style={{ borderLeft: `3px solid ${sec.color}` }}>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: sec.color }}>{sec.name}</p>
+          <div key={sec.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="mb-3 text-sm font-semibold text-fg">{sec.name}</p>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-3">
               {TECH.filter((s) => s.sector === sec.id).map((skill) => (
                 <li key={skill.name} className="flex items-center gap-2">

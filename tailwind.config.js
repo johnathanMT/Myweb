@@ -33,12 +33,10 @@ export default {
         'jade-light': 'rgb(var(--jade-light) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Hanken Grotesk Variable"', '"Noto Sans JP"', '"Hiragino Sans"', '"Noto Sans Myanmar"', 'Padauk', 'system-ui', 'sans-serif'],
         mono: ['"Fira Code"', 'monospace'],
         // Signature display face for titles; the stack is --font-signature in signature.css.
         signature: ['var(--font-signature)'],
-        // Futuristic face — logo, nav and small labels.
-        groovy: ['Orbitron', 'sans-serif'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease forwards',

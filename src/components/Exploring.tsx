@@ -1,6 +1,6 @@
 import PageStage from './PageStage'
 import PageTitle from './PageTitle'
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState } from 'react'
 import { INTERESTS, PERSONAL } from '../data/content'
 import { useCyberReveal } from '../hooks/useCyberReveal'
 import { getSceneImage } from '../lib/sceneImage'
@@ -16,9 +16,6 @@ import { getSceneImage } from '../lib/sceneImage'
  *    2. Lazy Unsplash fetch by THEME query (royalty-free) — only on first hover
  *    3. Themed Batman/Old-Gold gradient if nothing loads → never a broken image.
  */
-
-// Inline styles that set CSS custom properties (--card-c, --c).
-type CSSVars = CSSProperties & Record<`--${string}`, string | number>
 
 // Local stills (optional). Bind by interest slug.
 const SCENES = import.meta.glob<string>(
@@ -59,7 +56,7 @@ const QUERIES: Record<string, string> = {
 interface Interest { title: string; desc: string; icon: string; color: string; page: string }
 
 function ExploreCard({ item }: { item: Interest }) {
-  const { title, desc, icon, color, page } = item
+  const { title, desc, icon, page } = item
   const slogan = SLOGANS[title] || PERSONAL.slogan
   const [remote, setRemote] = useState<string | null>(null)
   const tried = useRef(false)
@@ -78,21 +75,15 @@ function ExploreCard({ item }: { item: Interest }) {
       href={page}
       onMouseEnter={onEnter}
       onFocus={onEnter}
-      className="poly-card group relative isolate flex min-h-[190px] flex-col gap-3 overflow-hidden p-5"
-      style={{ '--card-c': color } as CSSVars}
+      className="glass-card group relative isolate flex min-h-[190px] flex-col gap-4 overflow-hidden p-5"
+      
     >
-      {/* ── default content ── */}
-      <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
-        style={{ background: `${color}15`, border: `1px solid ${color}25` }}>
-        <i className={`${icon} text-base`} style={{ color }} />
-      </div>
+      <i className={`${icon} text-xl text-accent`} aria-hidden />
       <div className="flex-1">
-        <h3 className="text-sm font-bold text-white mb-1.5 leading-snug">{title}</h3>
-        <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+        <h3 className="mb-1.5 text-base font-semibold leading-snug text-fg">{title}</h3>
+        <p className="text-sm leading-relaxed text-muted">{desc}</p>
       </div>
-      <div className="flex items-center gap-1 text-xs font-semibold mt-1" style={{ color }}>
-        <span>Explore</span><i className="fas fa-arrow-right text-[9px]" />
-      </div>
+
 
       {/* ── cinematic hover overlay (cross-fade: opacity + scale) ── */}
       <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
@@ -101,14 +92,12 @@ function ExploreCard({ item }: { item: Interest }) {
           className="absolute inset-0 scale-105 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-100"
           style={scene
             ? { backgroundImage: `url(${scene})` }
-            : { background: `radial-gradient(120% 90% at 30% 10%, ${color}55, transparent 55%), linear-gradient(160deg, ${color}33, #0c0c0c 80%)` }}
+            : { background: '#1b4f72' }}
         />
         {/* dark scrim for perfect text readability */}
         <span className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/60 to-black/45" />
-        <span className="absolute inset-x-0 top-0 h-1.5 w-full" style={{ background: color }} />
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-5 text-center">
-          <i className={`${icon} text-lg`} style={{ color }} />
-          <span className="text-sm font-semibold italic leading-snug text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.95)]">
+          <span className="on-photo text-base font-medium leading-snug [text-shadow:0_2px_12px_rgba(0,0,0,0.95)]">
             “{slogan}”
           </span>
         </span>
@@ -122,45 +111,20 @@ export default function Exploring() {
 
   return (
     <PageStage
-      motif="exploring"
       header={(
         <div className="mx-auto max-w-6xl px-6">
-          <span className="lux-eyebrow enter-eyebrow mb-4 inline-block rounded-full border border-[rgb(var(--lux-2)/0.4)] bg-[rgb(var(--lux-2)/0.1)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.3em]">Polymath</span>
           <PageTitle className="mb-4">Exploring the Infinite</PageTitle>
-          <p className="enter-sub text-xs uppercase tracking-widest text-muted">The Master of Jack of All Trades</p>
+          <p className="enter-sub text-lg text-muted">Interests beyond engineering: science, language, history and a little mischief.</p>
         </div>
       )}
     >
-    <section id="exploring" ref={sectionRef} className="relative text-legible"
-      style={{ '--c': 'rgb(var(--accent))' } as CSSVars}>
-      <div className="absolute inset-0 pointer-events-none"
-        style={{ background: 'linear-gradient(180deg, transparent 60%, rgb(var(--space) / 0.5) 100%)' }} />
-      <div className="absolute left-1/2 top-1/3 -translate-x-1/2 w-[600px] h-[400px] rounded-full blur-3xl pointer-events-none opacity-10"
-        style={{ background: 'radial-gradient(ellipse, rgb(var(--accent)), rgb(var(--coral)), transparent)' }} />
+    <section id="exploring" ref={sectionRef} className="relative text-legible">
 
-      {/* Starfield dots */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {Array.from({ length: 40 }).map((_, i) => (
-          <div key={i} className="absolute rounded-full bg-white"
-            style={{
-              width: Math.random() * 2 + 0.5 + 'px', height: Math.random() * 2 + 0.5 + 'px',
-              left: Math.random() * 100 + '%', top: Math.random() * 100 + '%',
-              opacity: Math.random() * 0.4 + 0.1,
-              animation: `blink ${Math.random() * 3 + 2}s ease-in-out ${Math.random() * 2}s infinite`,
-            }} />
-        ))}
-      </div>
 
       <div className="section-container relative z-10">
         {/* Heinlein quote */}
         <div data-reveal className="mb-14 max-w-3xl">
-          <div className="relative p-6 rounded-2xl overflow-hidden"
-            style={{ background: 'rgb(var(--accent)/0.05)', border: '1px solid rgb(var(--accent)/0.15)' }}>
-            <div className="absolute top-0 left-0 w-1 h-full rounded-full"
-              style={{ background: 'linear-gradient(180deg, rgb(var(--accent)), rgb(var(--coral)))' }} />
-            <i className="fas fa-quote-left text-accent/30 text-3xl absolute top-4 right-5" />
-            <p className="text-gray-400 text-sm leading-[1.9] italic pl-4">{PERSONAL.heinlein}</p>
-          </div>
+          <blockquote className="text-lg leading-relaxed text-muted">{PERSONAL.heinlein}</blockquote>
         </div>
 
         {/* Interest grid — cinematic hover preview per card */}

@@ -2,16 +2,16 @@ import PageStage from './PageStage'
 import PageTitle from './PageTitle'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Github, ExternalLink, Bot, Coffee, Globe, CloudMoon, Cpu, Code2, Zap, Star, GitBranch, ArrowUpRight, TreePine } from 'lucide-react'
+import { Github, ExternalLink, Bot, Coffee, Globe, CloudMoon, Cpu, Code2, Zap, ArrowUpRight, TreePine } from 'lucide-react'
 
 /**
  * GitHubProjects — a proper React page replacing the broken static
  * myweb_github_project.html.  Each project card exposes:
  *   • Title + description
- *   • Tech-stack tags with language-specific colours
+ *   • Tech-stack tags as plain labels
  *   • Category badge
  *   • Status pill (Live · In Progress · Archived)
- *   • Primary language indicator
+ *   • Primary language
  *   • GitHub source button  + optional Live-demo button
  */
 
@@ -28,15 +28,12 @@ interface Repo {
   category: string
   status: Status
   lang: string
-  langColor: string
-  stack: { name: string; color: string }[]
+  stack: string[]
   github: string | null
   /** Slug of the /projects/:slug case study, when one exists. */
   caseStudy?: string
   demo: string | null
   featured?: boolean
-  stars?: number
-  forks?: number
 }
 
 const REPOS: Repo[] = [
@@ -50,20 +47,17 @@ const REPOS: Repo[] = [
     category: 'Full-Stack Web',
     status: 'live',
     lang: 'TypeScript',
-    langColor: '#3178c6',
     stack: [
-      { name: 'React 18', color: '#61dafb' },
-      { name: 'TypeScript', color: '#3178c6' },
-      { name: 'Three.js', color: '#ffffff' },
-      { name: 'C# / .NET 8', color: '#9b4dca' },
-      { name: 'Tailwind CSS', color: '#38bdf8' },
-      { name: 'Vite', color: '#ffbd4f' },
+      'React 18',
+      'TypeScript',
+      'Three.js',
+      'C# / .NET 8',
+      'Tailwind CSS',
+      'Vite',
     ],
     github: 'https://github.com/johnathanMT/Myweb',
     demo: 'https://myothant.dev',
     featured: true,
-    stars: 12,
-    forks: 3,
   },
   {
     id: 'linebot',
@@ -75,12 +69,11 @@ const REPOS: Repo[] = [
     category: 'AI / Chatbot',
     status: 'live',
     lang: 'Python',
-    langColor: '#3b82f6',
     stack: [
-      { name: 'Python', color: '#3b82f6' },
-      { name: 'Google Gemini', color: '#4285f4' },
-      { name: 'LINE API', color: '#06c755' },
-      { name: 'Flask', color: '#ffffff' },
+      'Python',
+      'Google Gemini',
+      'LINE API',
+      'Flask',
     ],
     github: null,
     demo: 'https://lin.ee/s72ayHD',
@@ -97,15 +90,13 @@ const REPOS: Repo[] = [
     category: 'Frontend Web',
     status: 'live',
     lang: 'JavaScript',
-    langColor: '#eab308',
     stack: [
-      { name: 'HTML5', color: '#e34c26' },
-      { name: 'CSS3', color: '#1572b6' },
-      { name: 'JavaScript', color: '#eab308' },
+      'HTML5',
+      'CSS3',
+      'JavaScript',
     ],
     github: 'https://github.com/johnathanMT/bean-boutique-coffee-shop',
     demo: 'https://johnathanmt.github.io/bean-boutique-coffee-shop/',
-    stars: 4,
   },
   {
     id: 'm5stack',
@@ -117,11 +108,10 @@ const REPOS: Repo[] = [
     category: 'IoT / Embedded',
     status: 'in-progress',
     lang: 'C#',
-    langColor: '#9b4dca',
     stack: [
-      { name: 'C#', color: '#9b4dca' },
-      { name: 'Python', color: '#3b82f6' },
-      { name: 'M5Stack', color: '#ef4444' },
+      'C#',
+      'Python',
+      'M5Stack',
     ],
     github: GITHUB_PROFILE,
     demo: null,
@@ -136,12 +126,11 @@ const REPOS: Repo[] = [
     category: 'IoT / Embedded',
     status: 'live',
     lang: 'Python',
-    langColor: '#3b82f6',
     stack: [
-      { name: 'MicroPython', color: '#3b82f6' },
-      { name: 'M5Stack', color: '#ef4444' },
-      { name: 'UIFlow2', color: '#38bdf8' },
-      { name: 'Open-Meteo API', color: '#f59e0b' },
+      'MicroPython',
+      'M5Stack',
+      'UIFlow2',
+      'Open-Meteo API',
     ],
     github: 'https://github.com/johnathanMT/-live-sky-clock-m5stack_-Tazaungdaing_version',
     caseStudy: 'live-sky-clock',
@@ -157,13 +146,12 @@ const REPOS: Repo[] = [
     category: 'IoT / Embedded',
     status: 'live',
     lang: 'Python',
-    langColor: '#3b82f6',
     stack: [
-      { name: 'MicroPython', color: '#3b82f6' },
-      { name: 'M5Stack', color: '#ef4444' },
-      { name: 'UIFlow2', color: '#38bdf8' },
-      { name: 'Open-Meteo API', color: '#f59e0b' },
-      { name: 'GitHub Actions', color: '#2088ff' },
+      'MicroPython',
+      'M5Stack',
+      'UIFlow2',
+      'Open-Meteo API',
+      'GitHub Actions',
     ],
     github: 'https://github.com/johnathanMT/x_mas_sky_clock',
     caseStudy: 'christmas-sky-clock',
@@ -179,45 +167,23 @@ const REPOS: Repo[] = [
     category: 'Automation',
     status: 'in-progress',
     lang: 'Python',
-    langColor: '#3b82f6',
     stack: [
-      { name: 'Python 3.12', color: '#3b82f6' },
-      { name: 'Pandas', color: '#e05e00' },
-      { name: 'OpenPyXL', color: '#22c55e' },
-      { name: 'Selenium', color: '#43b02a' },
-      { name: 'Schedule', color: '#a78bfa' },
+      'Python 3.12',
+      'Pandas',
+      'OpenPyXL',
+      'Selenium',
+      'Schedule',
     ],
     github: GITHUB_PROFILE,
     demo: '/python',
-    stars: 6,
   },
 ]
 
-const STATUS_CONFIG: Record<Status, { label: string; dot: string; text: string; bg: string }> = {
-  live: {
-    label: 'Live',
-    dot: 'bg-emerald-400 shadow-[0_0_6px_#34d399]',
-    text: 'text-emerald-300',
-    bg: 'bg-emerald-400/10 border-emerald-400/25',
-  },
-  'in-progress': {
-    label: 'In Progress',
-    dot: 'bg-amber-400 animate-pulse',
-    text: 'text-amber-300',
-    bg: 'bg-amber-400/10 border-amber-400/25',
-  },
-  archived: {
-    label: 'Archived',
-    dot: 'bg-gray-500',
-    text: 'text-gray-400',
-    bg: 'bg-gray-500/10 border-gray-500/25',
-  },
-}
+const STATUS_LABEL: Record<Status, string> = { live: 'Live', 'in-progress': 'In progress', archived: 'Archived' }
 
 function RepoCard({ repo, i }: { repo: Repo; i: number }) {
   const Icon = repo.icon
-  const s = STATUS_CONFIG[repo.status]
-
+  
   return (
     <motion.article
       initial={{ opacity: 0, y: 28 }}
@@ -226,27 +192,17 @@ function RepoCard({ repo, i }: { repo: Repo; i: number }) {
       transition={{ duration: 0.45, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
       className={[
         'group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300',
-        'bg-white/[0.03] hover:bg-white/[0.055]',
+        'bg-card',
         repo.featured
-          ? 'border-white/15 hover:border-white/25 shadow-[0_0_40px_rgba(0,0,0,0.5)]'
+          ? 'border-fg/20 hover:border-fg/35'
           : 'border-white/[0.08] hover:border-white/15',
       ].join(' ')}
     >
-      {/* Top accent bar — language colour */}
-      <div
-        className="h-[2px] w-full"
-        style={{ background: `linear-gradient(90deg, ${repo.langColor}cc, transparent)` }}
-      />
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {/* Header row */}
         <div className="mb-4 flex items-start gap-3">
-          <span
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-            style={{ background: `${repo.langColor}15`, border: `1px solid ${repo.langColor}30`, color: repo.langColor }}
-          >
-            <Icon size={20} strokeWidth={1.6} />
-          </span>
+          <Icon size={22} strokeWidth={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden />
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -259,61 +215,30 @@ function RepoCard({ repo, i }: { repo: Repo; i: number }) {
             </div>
 
             {/* Category + Status on the same row */}
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <span className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[11px] text-white/50">
-                {repo.category}
-              </span>
-              <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${s.bg} ${s.text}`}>
-                <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />
-                {s.label}
-              </span>
-            </div>
+            <p className="mt-1 text-sm text-muted">{repo.category} · {STATUS_LABEL[repo.status]}</p>
           </div>
         </div>
 
         {/* Description */}
-        <p className="mb-4 text-sm leading-relaxed text-white/55">{repo.desc}</p>
+        <p className="mb-4 text-sm leading-relaxed text-muted">{repo.desc}</p>
 
         {/* Long description — shown on md+ */}
-        <p className="mb-5 hidden text-xs leading-relaxed text-white/35 sm:block">
+        <p className="mb-5 hidden text-xs leading-relaxed text-muted sm:block">
           {repo.longDesc}
         </p>
 
         {/* Tech stack tags */}
         <div className="mb-5 flex flex-wrap gap-1.5">
-          {repo.stack.map((t) => (
-            <span
-              key={t.name}
-              className="rounded-md border px-2 py-0.5 text-[11px] font-medium"
-              style={{
-                color: t.color,
-                borderColor: `${t.color}35`,
-                background: `${t.color}0f`,
-              }}
-            >
-              {t.name}
-            </span>
-          ))}
+          {repo.stack.map((t) => <span key={t} className="tech-tag">{t}</span>)}
         </div>
 
         {/* Footer: language indicator + stats + action buttons */}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
           <div className="flex items-center gap-3">
-            {/* Primary language dot */}
-            <span className="flex items-center gap-1.5 text-xs text-white/45">
-              <span className="h-2.5 w-2.5 rounded-full" style={{ background: repo.langColor }} />
+            {/* Primary language */}
+            <span className="flex items-center gap-1.5 text-xs text-muted">
               {repo.lang}
             </span>
-            {repo.stars != null && (
-              <span className="flex items-center gap-1 text-xs text-white/35">
-                <Star size={11} /> {repo.stars}
-              </span>
-            )}
-            {repo.forks != null && (
-              <span className="flex items-center gap-1 text-xs text-white/35">
-                <GitBranch size={11} /> {repo.forks}
-              </span>
-            )}
           </div>
 
           {/* Action buttons */}
@@ -321,7 +246,7 @@ function RepoCard({ repo, i }: { repo: Repo; i: number }) {
             {repo.caseStudy && (
               <Link
                 to={`/projects/${repo.caseStudy}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/70 transition-all hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-muted transition-all hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
               >
                 <ArrowUpRight size={13} />
                 Case study
@@ -332,7 +257,7 @@ function RepoCard({ repo, i }: { repo: Repo; i: number }) {
                 href={repo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/70 transition-all hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-muted transition-all hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
               >
                 <Github size={13} />
                 Source
@@ -367,21 +292,14 @@ function RepoCard({ repo, i }: { repo: Repo; i: number }) {
 }
 
 export default function GitHubProjects() {
-  const liveCount = REPOS.filter((r) => r.status === 'live').length
-  const inProgressCount = REPOS.filter((r) => r.status === 'in-progress').length
-  const totalStack = [...new Set(REPOS.flatMap((r) => r.stack.map((s) => s.name)))].length
+  const totalStack = [...new Set(REPOS.flatMap((r) => r.stack))].length
 
   return (
     <PageStage
-      motif="projects"
-      soft
       header={(
-        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-          <p className="lux-eyebrow enter-eyebrow font-mono text-sm uppercase tracking-[0.3em]">
-            // open source
-          </p>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <PageTitle className="mt-3">GitHub Projects</PageTitle>
-          <p className="enter-sub mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/50 sm:text-base">
+          <p className="enter-sub mt-4 max-w-xl text-lg leading-relaxed text-muted">
             A catalogue of repositories — from AI bots and IoT hardware to full-stack web apps and automation scripts.
           </p>
 
@@ -402,35 +320,10 @@ export default function GitHubProjects() {
     <section
       id="github-projects"
       className="relative overflow-hidden py-16 sm:py-24"
-      style={{ background: 'transparent' }}
     >
-      {/* Subtle grid backdrop */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 80%)',
-        }}
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Stats strip */}
-        <div className="mb-10 grid grid-cols-3 gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-center backdrop-blur-sm sm:mb-14 sm:p-6">
-          <div>
-            <p className="text-2xl font-bold text-white sm:text-3xl">{REPOS.length}</p>
-            <p className="mt-1 text-[10px] text-white/40 sm:text-xs">Projects</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold text-emerald-400 sm:text-3xl">{liveCount}</p>
-            <p className="mt-1 text-[10px] text-white/40 sm:text-xs">Live</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold text-amber-400 sm:text-3xl">{inProgressCount}</p>
-            <p className="mt-1 text-[10px] text-white/40 sm:text-xs">In Progress</p>
-          </div>
-        </div>
+
 
         {/* Project grid: 1-col on xs, 2-col on lg */}
         <div className="grid gap-5 sm:grid-cols-2">
@@ -442,10 +335,10 @@ export default function GitHubProjects() {
         {/* Bottom strip: stack count + open-source note */}
         <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-muted">
               <span className="font-semibold text-white">{totalStack} technologies</span> across all projects.
             </p>
-            <p className="mt-0.5 text-xs text-white/35">
+            <p className="mt-0.5 text-xs text-muted">
               More repositories and experiments on GitHub.
             </p>
           </div>

@@ -6,21 +6,16 @@
      .signature-page-title     every page's <h1>
      .signature-section-title  major <h2> (.section-title is an alias)
 
-   Syne is self-hosted (@fontsource), so it needs no CSP exception.
+   Hanken Grotesk is self-hosted (@fontsource-variable), so it needs no CSP exception.
    ══════════════════════════════════════════════════════════════════ */
-@import '@fontsource/syne/latin-600.css';
-@import '@fontsource/syne/latin-700.css';
-@import '@fontsource/syne/latin-800.css';
-@import '@fontsource/syne/latin-ext-600.css';
-@import '@fontsource/syne/latin-ext-700.css';
-@import '@fontsource/syne/latin-ext-800.css';
+@import '@fontsource-variable/hanken-grotesk';
 
 :root {
-  --font-signature: 'Syne', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans Myanmar', 'Padauk', system-ui, sans-serif;
+  --font-signature: 'Hanken Grotesk Variable', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans Myanmar', 'Padauk', system-ui, sans-serif;
 
-  --sig-hero: clamp(2.65rem, 6.2vw, 5.25rem);
-  --sig-page: clamp(2.25rem, 4.8vw, 3.85rem);
-  --sig-section: clamp(1.65rem, 3vw, 2.5rem);
+  --sig-hero: clamp(2.6rem, 5.4vw, 4.5rem);
+  --sig-page: clamp(2.25rem, 4.4vw, 3.5rem);
+  --sig-section: clamp(1.6rem, 2.6vw, 2.25rem);
 
   --sig-hero-leading: 1.03;
   --sig-page-leading: 1.08;
@@ -30,7 +25,7 @@
   --sig-track: 1;
 }
 
-/* Syne is wide: on narrow phones the floors would push long words off-screen */
+/* narrow phones: keep long words on-screen */
 @media (max-width: 479px) {
   :root {
     --sig-hero: clamp(1.9rem, 10vw, 2.65rem);
@@ -69,9 +64,6 @@ html:lang(zh) {
   --sig-track: 0.3;
 }
 
-/* Syne has no Vietnamese glyphs; one whole font beats a patchwork of two */
-html:lang(vn) { --font-signature: 'Inter', system-ui, sans-serif; }
-
 .signature-hero-title,
 .signature-page-title,
 .signature-section-title,
@@ -83,7 +75,7 @@ html:lang(vn) { --font-signature: 'Inter', system-ui, sans-serif; }
 
 .signature-hero-title {
   font-size: var(--sig-hero);
-  font-weight: 800;
+  font-weight: 600;
   line-height: var(--sig-hero-leading);
   letter-spacing: calc(-0.035em * var(--sig-track));
 }
@@ -91,7 +83,7 @@ html:lang(vn) { --font-signature: 'Inter', system-ui, sans-serif; }
 .signature-section-title,
 .section-title {
   font-size: var(--sig-section);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--sig-section-leading);
   letter-spacing: calc(-0.025em * var(--sig-track));
 }
@@ -99,7 +91,7 @@ html:lang(vn) { --font-signature: 'Inter', system-ui, sans-serif; }
 /* after the section rule: a page title may also carry .section-title for its colour */
 .signature-page-title {
   font-size: var(--sig-page);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--sig-page-leading);
   letter-spacing: calc(-0.03em * var(--sig-track));
 }

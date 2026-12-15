@@ -26,40 +26,29 @@ const T: Record<string, AboutText> = {
 interface AboutProps { lang?: string }
 
 /** `value` is one line, or several (e.g. both degrees) as { text, note } rows. */
-interface QuickFact { icon: string; label: string; value: string | { text: string; note: string }[] }
+interface QuickFact { label: string; value: string | { text: string; note: string }[] }
 const QUICK_FACTS: QuickFact[] = [
   {
-    icon: 'fas fa-graduation-cap', label: 'Education',
+    label: 'Education',
     value: [
       { text: 'BA International Relations', note: 'Dagon University · Completed' },
       { text: 'Road to BSc (Hons) Computer Science', note: 'Univ. of Central Lancashire · In progress' },
     ],
   },
-  { icon: 'fas fa-briefcase-medical', label: 'Background', value: 'International Relations & Healthcare' },
-  { icon: 'fas fa-code', label: 'Focus', value: 'AI & Web Development' },
-  { icon: 'fas fa-language', label: 'Languages', value: 'MY · JP · EN' },
+  { label: 'Background', value: 'International Relations & Healthcare' },
+  { label: 'Focus', value: 'AI & Web Development' },
+  { label: 'Languages', value: 'MY · JP · EN' },
 ]
-
-/** A horizontal stroke of the Z: a hairline with a node at each end. */
-function ZRule() {
-  return (
-    <div aria-hidden className="relative h-px bg-gradient-to-r from-accent/60 via-white/15 to-cyan/60">
-      <span className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent" />
-      <span className="absolute right-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-cyan" />
-    </div>
-  )
-}
 
 /** Languages & Care: a slim pill with a small flag or icon. */
 function HumanPill({ skill }: { skill: SkillItem }) {
-  const { name, color, logos, Icon } = skill
+  const { name, logos, Icon } = skill
   return (
-    <li className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-4 transition-colors hover:border-white/25"
-      style={{ boxShadow: `inset 0 0 0 1px ${color}22` }}>
+    <li className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-4 transition-colors hover:border-white/25">
       {logos ? (
         <img src={logos[0]} alt="" className="h-6 w-8 rounded-[5px] object-cover" loading="lazy" decoding="async" />
       ) : Icon ? (
-        <span className="grid h-6 w-8 place-items-center rounded-[5px]" style={{ color: '#fff', background: color }}><Icon size={14} aria-hidden /></span>
+        <span className="grid h-6 w-8 place-items-center rounded-[5px] bg-accent/10 text-accent" ><Icon size={14} aria-hidden /></span>
       ) : null}
       <span className="text-sm font-medium text-white">{name}</span>
     </li>
@@ -73,62 +62,40 @@ export default function About({ lang = 'en' }: AboutProps) {
 
   return (
     <PageStage
-      motif="about"
       header={(
         <div className="mx-auto max-w-6xl px-6">
-          <span className="inline-flex items-center gap-2 lux-eyebrow enter-eyebrow rounded-full border border-[rgb(var(--lux-2)/0.4)] bg-[rgb(var(--lux-2)/0.1)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.3em] mb-4">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[rgb(var(--lux-2))]" /> Who I Am
-          </span>
           <PageTitle>{t.title}</PageTitle>
         </div>
       )}
     >
     <section id="about" ref={sectionRef} className="relative overflow-hidden text-legible">
-      {/* ambient glows */}
-      <div className="absolute -top-20 left-1/4 w-[420px] h-[420px] rounded-full blur-3xl pointer-events-none opacity-40"
-        style={{ background: 'radial-gradient(circle, rgb(184 134 11 / 0.12), transparent 70%)' }} />
-      <div className="absolute bottom-0 right-1/4 w-[360px] h-[360px] rounded-full blur-3xl pointer-events-none opacity-30"
-        style={{ background: 'radial-gradient(circle, rgb(184 134 11 / 0.12), transparent 70%)' }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full blur-3xl pointer-events-none opacity-25"
-        style={{ background: 'radial-gradient(ellipse, rgb(184 134 11 / 0.12), transparent 70%)' }} />
+
 
       <div className="section-container relative z-10">
 
-        {/* Profile — Z layout: portrait → identity, a diagonal connector, then story → motto.
-            Thin rules with nodes draw the Z's top and bottom strokes, like an architecture diagram. */}
-        <div data-reveal className="mx-auto mb-20 max-w-5xl">
-          <ZRule />
+        {/* Profile — portrait → identity, then story → motto. */}
+        <div data-reveal className="mb-20">
 
-          {/* top stroke: portrait (left) → identity + spec sheet (right) */}
+          {/* portrait (left) → identity + facts (right) */}
           <div className="grid items-center gap-8 py-8 md:grid-cols-12 md:gap-10">
             <figure className="mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none">
               <div className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-card"
-                style={{ boxShadow: '0 30px 60px -30px rgb(var(--accent) / 0.55)' }}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-card">
                 <span aria-hidden className="absolute inset-0 grid place-items-center text-4xl font-bold text-accent/25 select-none">MTN</span>
                 <img src={portrait(PERSONAL.photo)} alt={PERSONAL.name} width="960" height="720"
                   className="relative h-full w-full object-contain" loading="eager" decoding="async" fetchPriority="high"
                   onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
               </div>
-              {/* architect crop marks, on the photo's corners */}
-              {(['-left-2 -top-2 border-l border-t', '-right-2 -top-2 border-r border-t', '-left-2 -bottom-2 border-l border-b', '-right-2 -bottom-2 border-r border-b'] as const).map((pos) => (
-                <span key={pos} aria-hidden className={`absolute h-5 w-5 border-accent/70 ${pos}`} />
-              ))}
               </div>
-              <figcaption className="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                <span>Fig. 01 — Portrait</span>
-                <span className="inline-flex items-center gap-1.5"><MapPin size={11} className="text-accent" aria-hidden />Japan</span>
-              </figcaption>
             </figure>
 
             <div className="md:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">01 — Profile</p>
               <h3 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">{PERSONAL.name}</h3>
               <p className="mt-1 font-mono text-sm text-accent-light">{PERSONAL.handle}</p>
               <p className="mt-3 text-[15px] text-muted">{pickLang(PERSONAL.titles, lang)}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium" style={{ color: '#10b981' }}>
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Open to opportunities
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Open to opportunities
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-fg">
                   <MapPin size={12} className="text-accent" aria-hidden /> Based in Japan
@@ -136,11 +103,10 @@ export default function About({ lang = 'en' }: AboutProps) {
               </div>
 
               {/* spec sheet */}
-              <dl className="mt-6 divide-y divide-white/10 rounded-xl border border-white/10 bg-white/[0.02]">
-                {QUICK_FACTS.map(({ icon, label, value }) => (
-                  <div key={label} className="grid grid-cols-[auto_5.5rem_1fr] items-center gap-3 px-4 py-3 sm:grid-cols-[auto_7.5rem_1fr]">
-                    <i className={`${icon} w-4 text-center text-sm text-accent-light`} aria-hidden />
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">{label}</dt>
+              <dl className="mt-6 divide-y divide-fg/10 border-y border-fg/10">
+                {QUICK_FACTS.map(({ label, value }) => (
+                  <div key={label} className="grid grid-cols-[6rem_1fr] items-baseline gap-3 py-3 sm:grid-cols-[8rem_1fr]">
+                    <dt className="text-sm text-muted">{label}</dt>
                     <dd className="text-sm font-semibold text-white">
                       {typeof value === 'string' ? value : (
                         <ul className="space-y-1.5">
@@ -159,20 +125,11 @@ export default function About({ lang = 'en' }: AboutProps) {
             </div>
           </div>
 
-          {/* the Z's diagonal — top-right to bottom-left */}
-          <div aria-hidden className="relative mx-auto hidden h-16 md:block">
-            <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
-              <line x1="96" y1="0" x2="4" y2="10" stroke="rgb(var(--accent))" strokeOpacity="0.55" strokeWidth="1.2"
-                strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="absolute right-[4%] top-0 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-accent" style={{ boxShadow: '0 0 12px rgb(var(--accent))' }} />
-            <span className="absolute bottom-0 left-[4%] h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-cyan" style={{ boxShadow: '0 0 12px rgb(var(--cyan))' }} />
-          </div>
 
-          {/* bottom stroke: story (left) → motto + contact (right) */}
+          {/* story (left) → motto + contact (right) */}
           <div className="grid gap-8 py-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">02 — Story</p>
+              <h3 className="section-title">Story</h3>
               <div className="mt-4 space-y-4">
                 {lang === 'en'
                   ? PERSONAL.aboutBio.map((para, i) => (
@@ -183,9 +140,8 @@ export default function About({ lang = 'en' }: AboutProps) {
             </div>
 
             <aside className="flex flex-col gap-5 md:col-span-5">
-              <figure className="rounded-2xl border border-white/10 bg-white/[0.03] p-6" style={{ borderLeft: '3px solid rgb(var(--accent))' }}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">03 — Principle</p>
-                <blockquote className="mt-3 text-xl italic leading-snug text-fg" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+              <figure className="border-t border-fg/15 pt-6">
+                <blockquote className="text-2xl font-medium leading-snug text-fg">
                   “{t.slogan}”
                 </blockquote>
               </figure>
@@ -195,19 +151,17 @@ export default function About({ lang = 'en' }: AboutProps) {
               </div>
             </aside>
           </div>
-
-          <ZRule />
         </div>
 
         {/* Verified certificates — directly above Core Competencies */}
         <CertificateHighlights />
 
-        {/* Skills — glowing glass chips */}
+        {/* Skills */}
         <div data-reveal>
-          <p className="text-accent-light text-sm font-semibold uppercase tracking-widest mb-6">{t.skills}</p>
+          <h2 className="section-title">{t.skills}</h2>
           <SkillWeb />
 
-          <p className="mb-3 mt-10 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{t.human}</p>
+          <p className="mb-3 mt-10 text-sm font-semibold text-fg">{t.human}</p>
           <ul className="flex flex-wrap gap-2.5">
             {SKILLS.filter((s) => s.group === 'human').map((skill) => <HumanPill key={skill.name} skill={skill} />)}
           </ul>

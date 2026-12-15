@@ -93,7 +93,7 @@ function DeckCard({ item, index, total, chapter, caption, alt, depth, stacked }:
 
   return (
     <li className="deck-slot" style={{ '--i': index } as CSSProperties}>
-      <motion.article className="deck-card dark-scope" style={stacked ? { scale } : undefined}>
+      <motion.article className="deck-card" style={stacked ? { scale } : undefined}>
         <figure className="deck-figure">
           <div className="deck-photo">
             <img
@@ -132,13 +132,11 @@ export default function GalleryPage() {
 
   return (
     <PageStage
-      motif="gallery"
       header={(
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.35em] lux-eyebrow enter-eyebrow">{t.badge}</p>
             <PageTitle className="mt-4">{t.title}</PageTitle>
-            <p className="enter-sub mt-4 leading-relaxed text-gray-400">{t.sub}</p>
+            <p className="enter-sub mt-4 text-lg leading-relaxed text-muted">{t.sub}</p>
           </div>
         </div>
       )}

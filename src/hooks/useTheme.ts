@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from 'react'
 // ── Light / Dark theme (Tokyo Urban) ──────────────────────────────────────────
 // Single source of truth: a `data-theme` attribute on <html>. The whole palette
 // is driven by CSS variables (see index.css), so flipping this attribute reskins
-// the site instantly. Default = the visitor's OS preference; their explicit
-// choice (via the toggle) is pinned in localStorage and then wins from then on.
+// the site instantly. Light is the default for everyone; an explicit choice (via
+// the toggle) is pinned in localStorage and wins from then on.
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'mtn_theme'
@@ -18,12 +18,7 @@ function readPinned(): Theme | null {
 }
 
 export function getInitialTheme(): Theme {
-  const pinned = readPinned()
-  if (pinned) return pinned
-  try {
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
-  } catch { /* no matchMedia */ }
-  return 'dark'
+  return readPinned() ?? 'light'
 }
 
 // Apply a theme to the document (attribute + browser UI chrome colour).
@@ -31,7 +26,7 @@ export function applyTheme(theme: Theme): void {
   const root = document.documentElement
   root.setAttribute('data-theme', theme)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#F9F7F1' : '#07070A')
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#FBFBFA' : '#0F1114')
 }
 
 export interface UseThemeResult {
@@ -43,12 +38,10 @@ export interface UseThemeResult {
 export default function useTheme(): UseThemeResult {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme)
 
-  // Reflect the active theme to the DOM (does NOT persist — auto-following the OS
-  // should stay un-pinned until the user makes an explicit choice).
+  // Reflect the active theme to the DOM.
   useEffect(() => { applyTheme(theme) }, [theme])
 
-  // Persist only on an explicit choice, so the OS-follow logic below can tell
-  // "user picked this" apart from "we're just mirroring the system".
+  // Persist only on an explicit choice, so the site default can still change later.
   const pin = (t: Theme): void => { try { localStorage.setItem(STORAGE_KEY, t) } catch { /* ignore */ } }
 
   const setTheme = useCallback((t: Theme): void => {
@@ -58,15 +51,6 @@ export default function useTheme(): UseThemeResult {
 
   const toggle = useCallback((): void => {
     setThemeState((t) => { const next: Theme = t === 'light' ? 'dark' : 'light'; pin(next); return next })
-  }, [])
-
-  // Live-follow the OS preference — but only while the user hasn't pinned a choice.
-  useEffect(() => {
-    let mq: MediaQueryList
-    try { mq = window.matchMedia('(prefers-color-scheme: light)') } catch { return }
-    const onChange = (e: MediaQueryListEvent): void => { if (!readPinned()) setThemeState(e.matches ? 'light' : 'dark') }
-    mq.addEventListener?.('change', onChange)
-    return () => mq.removeEventListener?.('change', onChange)
   }, [])
 
   return { theme, setTheme, toggle }

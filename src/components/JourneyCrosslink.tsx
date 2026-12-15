@@ -17,12 +17,10 @@ export default function JourneyCrosslink({ current }: { current: JourneyPage }) 
   return (
     <aside
       aria-label="Related chapters"
-      className="mx-auto mt-14 max-w-4xl rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm sm:p-8"
+      className="mt-16 border-t border-fg/10 pt-10"
     >
-      <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-light/70">
-        Connected chapters
-      </p>
-      <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-muted">
+      <h2 className="section-title">Related pages</h2>
+      <p className="max-w-xl leading-relaxed text-muted">
         {JOURNEY_INTRO}
       </p>
 
@@ -40,7 +38,7 @@ export default function JourneyCrosslink({ current }: { current: JourneyPage }) 
               ].join(' ')}
             >
               <span className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Icon size={15} style={{ color: item.accent }} aria-hidden />
+                <Icon size={15} className="text-accent" aria-hidden />
                 {item.label}
                 <ArrowRight
                   size={13}

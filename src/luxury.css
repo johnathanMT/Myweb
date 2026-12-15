@@ -1,38 +1,32 @@
 /* ══════════════════════════════════════════════════════════════════
-   OBSIDIAN & GOLD — shared palette, golden titles, the one-time title
+   PAGE HEADERS — shared palette, titles, the one-time title
    entrance and the page-header line-art.
    ══════════════════════════════════════════════════════════════════ */
 :root {
-  --lux-1: 245 208 97;   /* champagne */
-  --lux-2: 229 184 75;
-  --lux-3: 212 175 55;   /* burnished */
-  --lux-ground: 7 7 10;
-  --lux-ink: 250 247 240;
-  --lux-grad: linear-gradient(100deg, #fff2b2, #f5d061 38%, #d4af37 78%, #e5b84b);
-  --lux-shine: 255 252 235;
+  --lux-1: 139 181 211;
+  --lux-2: 139 181 211;
+  --lux-3: 139 181 211;
+  --lux-ground: 15 17 20;
+  --lux-ink: 236 237 239;
   --lux-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="light"] {
-  --lux-1: 154 107 22;   /* antique bronze */
-  --lux-2: 168 120 20;
-  --lux-3: 184 134 11;
-  --lux-ground: 249 247 241;
-  --lux-ink: 24 20 14;
-  --lux-grad: linear-gradient(100deg, #8a5c10, #9a6b16 40%, #b8860b 85%, #9a6b16);
-  --lux-shine: 255 226 140;
+  --lux-1: 27 79 114;
+  --lux-2: 27 79 114;
+  --lux-3: 27 79 114;
+  --lux-ground: 251 251 250;
+  --lux-ink: 23 25 29;
 }
 
 /* rooms that stay dark in light mode */
 html[data-theme="light"] .dark-scope,
 html[data-theme="light"] .lux-dark {
-  --lux-1: 245 208 97;
-  --lux-2: 229 184 75;
-  --lux-3: 212 175 55;
-  --lux-ground: 7 7 10;
-  --lux-ink: 250 247 240;
-  --lux-grad: linear-gradient(100deg, #fff2b2, #f5d061 38%, #d4af37 78%, #e5b84b);
-  --lux-shine: 255 252 235;
+  --lux-1: 139 181 211;
+  --lux-2: 139 181 211;
+  --lux-3: 139 181 211;
+  --lux-ground: 15 17 20;
+  --lux-ink: 236 237 239;
 }
 
 /* ── titles ── */
@@ -40,25 +34,10 @@ html .lux-title { color: rgb(var(--lux-ink)); text-shadow: none; }
 .lux-title > svg { color: rgb(var(--lux-2)); }
 
 .gold-text {
-  padding-block: 0.4em;   /* background-clip would cut descenders and Burmese diacritics */
-  background-color: transparent;
-  background-image:
-    linear-gradient(105deg, transparent 42%, rgb(var(--lux-shine)) 50%, transparent 58%),
-    var(--lux-grad);
-  background-size: 260% 100%, 100% 100%;
-  background-position: -80% 0, 0 0;   /* the sweep rests off the glyphs */
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  text-shadow: none;
+  color: inherit;
 }
 
 .lux-eyebrow { color: rgb(var(--lux-2)); text-shadow: none; }
-html[data-theme="light"] .lux-eyebrow { color: rgb(138 92 16); }
-html[data-theme="light"] .dark-scope .lux-eyebrow { color: rgb(var(--lux-2)); }
 
 /* ── entrance: the whole sequence is done at 0.85s ── */
 .enter-eyebrow { animation: lux-rise 0.65s var(--lux-ease) backwards; }
@@ -66,7 +45,6 @@ html[data-theme="light"] .dark-scope .lux-eyebrow { color: rgb(var(--lux-2)); }
 .enter-sub     { animation: lux-rise 0.68s var(--lux-ease) 0.14s backwards; }
 .enter-late    { animation: lux-rise 0.65s var(--lux-ease) 0.2s backwards; }
 .enter-rule    { transform-origin: left; animation: lux-rule 0.65s var(--lux-ease) 0.2s backwards; }
-.enter-title .gold-text { animation: lux-sweep 0.55s ease-out 0.3s backwards; }
 
 /* clip-path unveils from the top edge down while the line rises into place */
 @keyframes lux-reveal {
@@ -78,60 +56,14 @@ html[data-theme="light"] .dark-scope .lux-eyebrow { color: rgb(var(--lux-2)); }
   to   { opacity: 1; transform: none; filter: blur(0); }
 }
 @keyframes lux-rule { from { opacity: 0; transform: scaleX(0); } }
-@keyframes lux-sweep {
-  from { background-position: 180% 0, 0 0; }
-  to   { background-position: -80% 0, 0 0; }
+
+/* ── page header: plain type on paper, closed by a hairline ── */
+.page-head {
+  border-bottom: 1px solid rgb(var(--fg) / 0.1);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.25rem, 5vw, 4rem);
 }
 
-/* ── page-header stage ── */
-.stage {
-  --travel: clamp(15rem, 46svh, 32rem);
-  --pin: calc(4rem + env(safe-area-inset-top, 0px));   /* below the navbar */
-  position: relative;
-}
-.stage.is-home { --pin: 0px; }
-
-.stage-track { position: relative; }
-/* a block, not padding: sticky can't travel into its container's padding */
-.stage-track::after { content: ''; display: block; height: var(--travel); }
-
-/* a header taller than the screen pins by its foot instead, so nothing is skipped */
-.stage-head {
-  position: sticky;
-  top: min(var(--pin), 100svh - var(--head-h, 0px));
-}
-.is-page .stage-head { display: flex; min-height: clamp(24rem, 58svh, 42rem); }
-
-.stage-copy { position: relative; width: 100%; will-change: transform, opacity; }
-.is-page .stage-copy { display: flex; flex-direction: column; transform-origin: 20% 50%; }
-.is-centred .stage-copy { transform-origin: 50% 50%; }
-.is-home .stage-copy { transform-origin: 25% 50%; }
-.stage-title { width: 100%; margin-block: auto; padding-block: 2.5rem; }
-.stage-backdrop { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
-
-/* words ease apart: an editorial breath without reflowing letter-spacing */
-.is-page.is-projects .lux-title .gold-text {
-  display: inline-block;
-  margin-block: -0.4em;
-  transform: translateX(calc(var(--p, 0) * 0.28em));
-}
-
-/* ── curtain: solid where it passes over the header, then the page's own backdrop ── */
-.stage-curtain {
-  position: relative;
-  z-index: 10;
-  margin-top: calc(var(--travel) * -1);
-  min-height: var(--travel);
-  border-top: 1px solid rgb(166 124 46 / 0.75);
-  border-radius: 1.75rem 1.75rem 0 0;
-  background: linear-gradient(rgb(var(--space)) min(72svh, 100% - 13rem), transparent min(125svh, 100%));
-  box-shadow: 0 -22px 44px -22px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(var(--lux-1) / 0.16);
-}
-html[data-theme="light"] .stage-curtain { box-shadow: 0 -22px 44px -24px rgb(70 48 8 / 0.42), inset 0 1px 0 #fff; }
-html[data-theme="light"] .dark-scope .stage-curtain { box-shadow: 0 -22px 44px -22px rgb(0 0 0 / 0.8); }
-
-.stage-shift { position: absolute; inset: 0; }
-
+/* ── header line-art (Sanctuary only) ── */
 .stage-art {
   position: absolute;
   inset: calc(-4rem - env(safe-area-inset-top, 0px)) 0 0;   /* runs up beneath the navbar */
@@ -204,16 +136,12 @@ html[data-theme="light"] .dark-scope .stage-curtain { box-shadow: 0 -22px 44px -
 .stage-art.is-soft .stage-box { opacity: 0.38; }
 
 @media (max-width: 767px) {
-  .stage-curtain { border-radius: 1.25rem 1.25rem 0 0; }
   .stage-box { top: 1rem; right: -9.5rem; opacity: 0.8; }
   .stage-scrim { background: linear-gradient(90deg, rgb(var(--lux-ground) / 0.86), rgb(var(--lux-ground) / 0.6) 55%, rgb(var(--lux-ground) / 0.1)); }
   .stage-art.is-sanctuary .stage-box { width: 34rem; top: -2.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage { --travel: 0px; }
-  .stage-head { position: relative; top: 0; }
-  .stage-curtain { box-shadow: none; }
-  .enter-eyebrow, .enter-title, .enter-sub, .enter-late, .enter-rule, .enter-title .gold-text,
+  .enter-eyebrow, .enter-title, .enter-sub, .enter-late, .enter-rule,
   .stage-art, .stage-layer { animation: none !important; }
 }

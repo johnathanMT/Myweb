@@ -158,7 +158,6 @@ export default function WalkingAgent({ lang = 'en' }: { lang?: string }) {
   return (
     <section id="ai-agent" className="relative py-20 sm:py-24" aria-labelledby="ai-agent-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-accent">{t.kicker}</p>
         <h2 id="ai-agent-title" className="section-title mt-3">{t.title}</h2>
         <p className="section-subtitle !mb-8">{t.sub}</p>
 

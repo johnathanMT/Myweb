@@ -1,13 +1,13 @@
 import PageStage from './PageStage'
 import PageTitle from './PageTitle'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ExternalLink, Globe } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { SITE } from '../config/site'
 import { CLIENT_PROJECTS, type ClientProject } from '../data/clientProjects'
 
 /**
  * ClientProjects — live production sites built for real clients, shown as
- * browser-framed preview cards with a prominent "Visit Live Site" action.
+ * preview cards with a prominent "Visit Live Site" action.
  * Every outbound link opens in a new tab with rel="noopener noreferrer".
  */
 function ClientCard({ project }: { project: ClientProject }) {
@@ -23,11 +23,7 @@ function ClientCard({ project }: { project: ClientProject }) {
         aria-hidden="true"
         className="client-preview block"
       >
-        <div className="client-chrome">
-          <span className="client-dots" aria-hidden><i /><i /><i /></span>
-          <span className="client-url"><Globe size={11} aria-hidden /> {host}</span>
-        </div>
-        <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
           <img
             src={SITE.asset(project.thumb)}
             alt=""
@@ -37,13 +33,13 @@ function ClientCard({ project }: { project: ClientProject }) {
             decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-          <span className="client-live"><span className="client-live-dot" /> {project.badge ?? 'Live'}</span>
+          
         </div>
       </a>
 
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{project.kind}</p>
+          <p className="text-sm text-muted">{project.kind}</p>
           <h3 className="mt-2 text-xl font-bold text-fg sm:text-2xl">{project.name}</h3>
           {project.localName && (
             <p lang="my" className="mt-1 text-sm text-muted">{project.localName}</p>
@@ -89,11 +85,9 @@ function ClientCard({ project }: { project: ClientProject }) {
 export default function ClientProjects() {
   return (
     <PageStage
-      motif="projects"
       header={(
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="lux-eyebrow enter-eyebrow font-mono text-xs uppercase tracking-[0.35em]">// Selected work</p>
-          <PageTitle id="client-work-title" className="mb-4 mt-3 max-w-[10em]">Featured Projects</PageTitle>
+          <PageTitle id="client-work-title" className="mb-4">Featured Projects</PageTitle>
           <p className="section-subtitle enter-sub !mb-0">Websites, AI and devices I designed and built.</p>
         </div>
       )}

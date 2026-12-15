@@ -277,7 +277,6 @@ export default function VisitorGlobe({ lang = 'en' }: VisitorGlobeProps) {
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-[160px]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-accent/90">{t.badge}</p>
         <h2 className="signature-section-title mx-auto mt-4 max-w-2xl text-white">
           {t.title}
         </h2>

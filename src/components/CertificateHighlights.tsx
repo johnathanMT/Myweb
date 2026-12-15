@@ -19,10 +19,8 @@ import {
 export default function CertificateHighlights() {
   return (
     <section aria-labelledby="cert-highlights-title" className="mb-16">
-      <p id="cert-highlights-title" className="font-mono text-xs uppercase tracking-[0.35em] text-accent">
-        <BadgeCheck size={12} className="mr-2 inline -translate-y-px" aria-hidden />Verified certificates
-      </p>
-      <ul className="mt-6 grid max-w-4xl gap-4 sm:gap-5">
+      <h2 id="cert-highlights-title" className="section-title">Verified certificates</h2>
+      <ul className="mt-6 grid gap-4 sm:gap-5">
         {CERTIFICATES_SORTED.map((c) => (
           <li key={c.credentialId} className="min-w-0">
             <CertCard cert={c} />
@@ -53,14 +51,13 @@ function CertCard({ cert }: { cert: Certificate }) {
       // focus/blur bubble in React, so keyboard focus on the Verify link lifts the card
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      animate={{ y: move ? -6 : 0, scale: move ? 1.01 : 1 }}
+      animate={{ y: move ? -2 : 0 }}
       transition={{ type: 'spring', stiffness: 380, damping: 26 }}
       className={`flex h-full flex-col overflow-hidden sm:flex-row sm:items-stretch rounded-2xl border bg-card/70 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 ${
         lifted
-          ? 'border-accent/70 shadow-[0_18px_40px_-14px_rgb(var(--accent)/0.55)]'
-          : 'border-accent/20 shadow-[0_6px_18px_-10px_rgb(0_0_0/0.5)]'
+          ? 'border-accent/60'
+          : 'border-fg/15'
       }`}
-      style={{ borderLeft: '3px solid rgb(var(--accent))' }}
     >
       <div className={`relative flex shrink-0 items-center bg-white p-1.5 sm:p-2 ${main ? 'sm:w-1/2' : 'sm:w-1/3'}`}>
         {cert.badge && (
@@ -93,7 +90,7 @@ function CertCard({ cert }: { cert: Certificate }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent sm:text-[11px]">
+        <p className="text-xs text-muted">
           {cert.issuer} · {cert.platform} · {main ? 'Professional Certificate' : 'Course Certificate'}
         </p>
         <h3 className={`mt-1.5 font-semibold leading-snug text-fg ${main ? 'text-lg sm:text-2xl' : 'text-sm sm:text-base'}`}>
@@ -116,7 +113,7 @@ function CertCard({ cert }: { cert: Certificate }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Verify credential: ${cert.title} (opens in a new tab)`}
-          className="mt-auto flex w-full items-center justify-center gap-1.5 rounded-xl border border-accent/50 bg-accent/10 px-2 py-2 text-xs font-semibold text-fg transition-colors hover:bg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:mt-auto sm:text-sm"
+          className="mt-auto flex w-full items-center sm:w-fit sm:px-5 justify-center gap-1.5 rounded-xl border border-accent/50 bg-accent/10 px-2 py-2 text-xs font-semibold text-fg transition-colors hover:bg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:mt-auto sm:text-sm"
         >
           <ShieldCheck size={15} className="shrink-0 text-accent" aria-hidden />
           <span className="sm:hidden">Verify</span>

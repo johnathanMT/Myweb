@@ -9,7 +9,6 @@ export interface JourneyHubItem {
   label: string
   short: string
   icon: LucideIcon
-  accent: string
   blurb: string
 }
 
@@ -20,7 +19,6 @@ export const JOURNEY_HUB: JourneyHubItem[] = [
     label: 'My Journey',
     short: 'Journey',
     icon: BookMarked,
-    accent: '#06b6d4',
     blurb: 'Where I came from — a year-by-year chronology from Myanmar to Japan, caregiving to Computer Science.',
   },
   {
@@ -29,7 +27,6 @@ export const JOURNEY_HUB: JourneyHubItem[] = [
     label: 'Personal Studying',
     short: 'Studying',
     icon: BookOpen,
-    accent: '#a855f7',
     blurb: 'What I am learning now — NCC Diploma modules, IBM AI certifications, and university coursework.',
   },
   {
@@ -38,7 +35,6 @@ export const JOURNEY_HUB: JourneyHubItem[] = [
     label: 'Python Automation',
     short: 'Python',
     icon: Code2,
-    accent: '#22ff88',
     blurb: 'How I apply it — scripts that automate care reports, shift schedules, and daily workflows in Japan.',
   },
 ]

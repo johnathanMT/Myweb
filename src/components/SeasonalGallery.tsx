@@ -105,7 +105,6 @@ export default function SeasonalGallery({ lang = 'en' }: { lang?: string }) {
       <div className="pointer-events-none absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-maroon/25 blur-[150px]" />
 
       <div className="relative z-10 mx-auto mb-10 max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-accent/90">// {t.badge}</p>
         <h2 className="glow-heading signature-section-title mt-2 text-white">{t.title}</h2>
         <p className="mt-2 max-w-lg text-gray-400">{t.sub}</p>
       </div>

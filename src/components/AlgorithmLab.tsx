@@ -12,10 +12,10 @@ import { useInView } from '../hooks/useInView'
  * the main thread never blocks.
  */
 
-const JADE = 'rgb(var(--jade))'
+const JADE = 'rgb(var(--fg) / 0.28)'
 const JADE_L = 'rgb(var(--jade-light))'
 const HOT = 'rgb(var(--coral))'
-const GOLD = '#d4af37'
+const GOLD = 'rgb(var(--accent))'
 
 // Shared grid-search maze shape (cells are flat indices into a ROWS×COLS grid).
 interface Maze { walls: Set<number>; start: number; end: number }
@@ -130,7 +130,7 @@ function SortingViz({ speed = 1, active = true }: VizProps) {
           const color = isDone ? GOLD : isActive ? HOT : JADE
           return (
             <div key={i} className="w-full rounded-t-sm transition-[height] duration-75"
-              style={{ height: `${(v / max) * 100}%`, background: color, boxShadow: isActive ? `0 0 10px ${HOT}` : isDone ? `0 0 8px ${GOLD}66` : 'none' }} />
+              style={{ height: `${(v / max) * 100}%`, background: color }} />
           )
         })}
       </div>
@@ -255,9 +255,9 @@ function PathViz({ speed = 1, active = true }: VizProps) {
             let bg = 'rgb(255 255 255 / 0.03)', glow = 'none'
             if (isWall) bg = 'rgb(255 255 255 / 0.10)'
             if (seen) { bg = `rgb(var(--jade) / 0.30)` }
-            if (inPath) { bg = GOLD; glow = `0 0 8px ${GOLD}` }
-            if (isStart) { bg = HOT; glow = `0 0 8px ${HOT}` }
-            if (isEnd) { bg = JADE_L; glow = `0 0 8px ${JADE_L}` }
+            if (inPath) { bg = GOLD; glow = 'none' }
+            if (isStart) { bg = HOT; glow = 'none' }
+            if (isEnd) { bg = JADE_L; glow = 'none' }
             return <div key={i} className="aspect-square rounded-[2px] transition-colors duration-150" style={{ background: bg, boxShadow: glow }} />
           })}
         </div>
@@ -437,9 +437,9 @@ function RaceGrid({ maze, visited, path, tint }: { maze: Maze; visited: Set<numb
         let bg = 'rgb(255 255 255 / 0.03)', glow = 'none'
         if (isWall) bg = 'rgb(255 255 255 / 0.10)'
         if (visited.has(i)) bg = tint
-        if (path.has(i)) { bg = GOLD; glow = `0 0 7px ${GOLD}` }
-        if (isStart) { bg = HOT; glow = `0 0 7px ${HOT}` }
-        if (isEnd) { bg = JADE_L; glow = `0 0 7px ${JADE_L}` }
+        if (path.has(i)) { bg = GOLD; glow = 'none' }
+        if (isStart) { bg = HOT; glow = 'none' }
+        if (isEnd) { bg = JADE_L; glow = 'none' }
         return <div key={i} className="aspect-square rounded-[2px] transition-colors duration-150" style={{ background: bg, boxShadow: glow }} />
       })}
     </div>
@@ -561,11 +561,9 @@ export default function AlgorithmLab() {
 
   return (
     <PageStage
-      motif="lab"
       header={(
-        <div className="mx-auto max-w-5xl px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.35em] lux-eyebrow enter-eyebrow">// ALGORITHM LAB</p>
-          <PageTitle className="mt-4 max-w-[10.3em]" icon={<Cpu aria-hidden />} accent="running live">Computer Science,</PageTitle>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                    <PageTitle className="mt-4 max-w-[10.3em]" icon={<Cpu aria-hidden />} accent="running live">Computer Science,</PageTitle>
           <p className="enter-sub mt-4 max-w-2xl leading-relaxed text-gray-400">
             Not screenshots — real algorithms executing in your browser, step by step. Watch classic sorts compete and
             A* search find the shortest path through a maze.
@@ -574,7 +572,7 @@ export default function AlgorithmLab() {
       )}
     >
     <section id="lab" ref={viewRef} className="relative py-16 sm:py-20">
-      <div className="mx-auto max-w-5xl px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex flex-wrap rounded-xl border border-white/10 bg-black/40 p-1">
             {tabs.map(({ id, label, Icon }) => (
