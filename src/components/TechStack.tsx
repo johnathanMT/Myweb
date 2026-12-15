@@ -11,12 +11,14 @@ import {
 } from 'simple-icons'
 
 /**
- * TechStack — "Architecture & Journey" section.
+ * TechStack — "Architecture & Journey" section (Batman theme).
  *  Left  : professional narrative (transition into IT / software engineering in JP).
- *  Right : the real senior-level stack, grouped by category.
+ *  Right : the real senior-level stack in glassmorphism category cards, gold accents.
  *  Data-driven: edit STACK / T below — no JSX surgery needed. Theme-token colours
  *  (text-accent etc.) so it follows the theme palette automatically.
  */
+
+const GOLD = '#c9a13b'
 
 // ── LOGO MAPPING (single source of truth, 100% local) ───────────────────────
 // name → simple-icons icon object ({ path, hex, title }). No network, no CDN.
@@ -33,6 +35,10 @@ const techLogos: Record<string, SimpleIcon> = {
   'Vercel': siVercel,
   'Render': siRender,
 }
+
+// Use the official brand colour, except near-black marks (three.js / vercel /
+// render = #000000) which we tint gold so they're visible on the dark theme.
+const tintFor = (icon: SimpleIcon): string => (icon.hex === '000000' ? GOLD : `#${icon.hex}`)
 
 // Each item is just a name (→ looked up in techLogos) or a lucide `icon`.
 interface StackItem { name: string; icon?: LucideIcon }
@@ -102,7 +108,7 @@ const monogram = (name: string): string => (name.match(/[A-Za-z0-9]/)?.[0] || '?
 // 404 or be rate-limited (it's part of the JS bundle, not a network request).
 function BrandIcon({ icon }: { icon: SimpleIcon }) {
   return (
-    <svg role="img" aria-label={`${icon.title} logo`} viewBox="0 0 24 24" className="h-7 w-7 text-fg" fill="currentColor">
+    <svg role="img" aria-label={`${icon.title} logo`} viewBox="0 0 24 24" className="h-7 w-7" fill={tintFor(icon)}>
       <path d={icon.path} />
     </svg>
   )
@@ -113,9 +119,9 @@ function LogoTile({ item }: { item: StackItem }) {
   const brand = techLogos[item.name]        // bundled simple-icons object (or undefined)
   return (
     <div className="group flex flex-col items-center gap-2 text-center">
-      <div className="flex h-12 items-center justify-center">
+      <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/50 group-hover:shadow-[0_0_20px_-4px_rgb(var(--accent)/0.6)]">
         {Icon ? (
-          <Icon size={26} strokeWidth={1.6} className="text-fg" />
+          <Icon size={26} className="text-accent" />
         ) : brand ? (
           <BrandIcon icon={brand} />
         ) : (
@@ -135,26 +141,30 @@ export default function TechStack({ lang = 'en' }: TechStackProps) {
 
   return (
     <PageStage
+      motif="stack"
       header={(
         <div className="mx-auto max-w-6xl px-6">
-          <PageTitle className="max-w-[12em]" accent={t.accent}>{t.title}</PageTitle>
+          <p className="lux-eyebrow enter-eyebrow font-mono text-xs uppercase tracking-[0.35em]">// {t.badge}</p>
+          <PageTitle className="mt-4 max-w-[11em]" accent={t.accent}>{t.title}</PageTitle>
         </div>
       )}
     >
     <section id="stack" ref={ref} className="relative overflow-hidden py-20 text-legible">
-
+      {/* calm gold + maroon ambient glows */}
+      <div className="pointer-events-none absolute -top-10 left-1/4 h-80 w-80 rounded-full blur-[150px]" style={{ background: 'rgb(184 134 11 / 0.1)' }} />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-72 rounded-full blur-[150px]" style={{ background: 'rgb(184 134 11 / 0.08)' }} />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-start gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         {/* ── LEFT: journey narrative ── */}
         <div data-reveal>
-          {t.intro && <p className="text-lg leading-relaxed text-fg">{t.intro}</p>}
+          <p className="text-lg leading-relaxed text-gray-200">{t.intro}</p>
           {t.paras.map((p, i) => (
             <p key={i} className="mt-4 leading-relaxed text-gray-400">{p}</p>
           ))}
 
           <div className="mt-7 flex flex-wrap gap-2">
             {t.chips.map((c) => (
-              <span key={c} className="tech-tag">
+              <span key={c} className="rounded-full border border-accent/25 bg-accent/5 px-3 py-1 font-mono text-xs text-accent-light">
                 {c}
               </span>
             ))}
@@ -163,13 +173,15 @@ export default function TechStack({ lang = 'en' }: TechStackProps) {
 
         {/* ── RIGHT: tech-stack category cards ── */}
         <div data-reveal className="space-y-5">
-          <h3 className="section-title">{t.stackHead}</h3>
+          <h3 className="font-mono text-sm uppercase tracking-[0.25em] text-gray-400">{t.stackHead}</h3>
           {STACK.map((cat) => (
             <div
               key={cat.group}
-              className="border-t border-fg/15 pb-3 pt-5"
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
             >
-              <p className="mb-4 font-semibold text-fg">{cat.group}</p>
+              {/* gold top sheen */}
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+              <p className="mb-4 text-sm font-semibold text-accent-light">{cat.group}</p>
               <div className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4">
                 {cat.items.map((it) => <LogoTile key={it.name} item={it} />)}
               </div>

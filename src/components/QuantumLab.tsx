@@ -99,12 +99,13 @@ export default function QuantumLab() {
     setGrid(g); setCnots(cn)
   }
 
-  const gateColor = (gt: string): string => gt === 'H' ? 'rgb(var(--jade))' : gt === 'X' ? 'rgb(var(--accent-light))' : gt === 'Z' ? 'rgb(var(--accent))' : 'transparent'
+  const gateColor = (gt: string): string => gt === 'H' ? 'rgb(var(--jade))' : gt === 'X' ? 'rgb(var(--accent-light))' : gt === 'Z' ? '#d4af37' : 'transparent'
 
   return (
     <section id="quantum" className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 className="signature-section-title mt-4 text-white">
+      <div className="mx-auto max-w-5xl px-6">
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-jade">// QUANTUM LAB</p>
+        <h2 className="signature-section-title mt-4 text-white">
           <Atom className="text-accent-light" size={30} /> A real <span className="text-accent-light">2-qubit</span> circuit
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-gray-400">
@@ -133,7 +134,7 @@ export default function QuantumLab() {
                       return (
                         <button key={col} onClick={() => cycle(q, col)}
                           className="flex h-9 w-9 items-center justify-center rounded-md border font-mono text-sm font-bold transition"
-                          style={{ borderColor: gt === 'I' ? 'rgb(255 255 255 / 0.12)' : gateColor(gt), background: gt === 'I' ? 'rgb(255 255 255 / 0.03)' : `color-mix(in srgb, ${gateColor(gt)} 20%, transparent)`, color: gt === 'I' ? '#4b5563' : gateColor(gt) }}>
+                          style={{ borderColor: gt === 'I' ? 'rgb(255 255 255 / 0.12)' : gateColor(gt), background: gt === 'I' ? 'rgb(255 255 255 / 0.03)' : `color-mix(in srgb, ${gateColor(gt)} 20%, transparent)`, color: gt === 'I' ? '#4b5563' : gateColor(gt), boxShadow: gt === 'I' ? 'none' : `0 0 10px color-mix(in srgb, ${gateColor(gt)} 40%, transparent)` }}>
                           {gt === 'I' ? '·' : gt}
                         </button>
                       )
@@ -174,7 +175,7 @@ export default function QuantumLab() {
                   </div>
                   <div className="h-2.5 overflow-hidden rounded-full bg-white/[0.05]">
                     <div className="h-full rounded-full transition-[width] duration-300"
-                      style={{ width: `${probs[i] * 100}%`, background: 'rgb(var(--accent))' }} />
+                      style={{ width: `${probs[i] * 100}%`, background: 'linear-gradient(90deg, rgb(var(--accent)), rgb(var(--jade)))', boxShadow: probs[i] > 0.01 ? '0 0 10px rgb(var(--jade) / 0.5)' : 'none' }} />
                   </div>
                 </div>
               ))}

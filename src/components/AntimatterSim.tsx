@@ -36,7 +36,7 @@ export default function AntimatterSim() {
     resize()
     const ro = new ResizeObserver(resize); ro.observe(wrap)
 
-    const JADE = '139,181,211', MAROON = '214,72,90', GOLD = '212,175,55'
+    const JADE = '38,200,132', MAROON = '214,72,90', GOLD = '212,175,55'
     const MAX = window.innerWidth < 640 ? 26 : 46
     const rand = (a: number, b: number) => a + Math.random() * (b - a)
 
@@ -122,8 +122,9 @@ export default function AntimatterSim() {
 
   return (
     <section id="antimatter" className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 className="signature-section-title mt-4 text-white">
+      <div className="mx-auto max-w-5xl px-6">
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-jade">// ANTIMATTER</p>
+        <h2 className="signature-section-title mt-4 text-white">
           <Zap className="text-accent-light" size={30} /> Matter meets <span className="text-accent-light">antimatter</span>
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-gray-400">
@@ -135,9 +136,9 @@ export default function AntimatterSim() {
           <canvas ref={canvasRef} className="absolute inset-0 cursor-crosshair" />
           {/* legend */}
           <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-3 font-mono text-[10px] text-gray-400">
-            <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: 'rgb(139,181,211)' }} /> e⁻ matter</span>
+            <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: 'rgb(38,200,132)' }} /> e⁻ matter</span>
             <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: 'rgb(214,72,90)' }} /> e⁺ antimatter</span>
-            <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: 'rgb(var(--accent))' }} /> γ photon</span>
+            <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: '#d4af37' }} /> γ photon</span>
           </div>
         </div>
       </div>

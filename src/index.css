@@ -4,38 +4,41 @@
 
 /* ══════════════════════════════════════════════════════════════════
    THEME PALETTE — colours via CSS vars (channels for Tailwind alpha).
-   Paper, ink and one accent: ai-iro (藍色), Japanese indigo. Dark + light via
-   <html data-theme> (see useTheme); light is the default.
+   "Tokyo Urban / Neon Night" — dark + light via <html data-theme> (see useTheme).
    Every component consumes these tokens, so the whole site skins from here.
    ══════════════════════════════════════════════════════════════════ */
 :root,
 .site-root,
 .dark-scope {
-  /* graphite */
-  --space: 15 17 20;
-  --surface: 22 24 28;
-  --card: 26 29 34;
-  --card-hover: 33 36 42;
-  --forest: 180 185 193;
-  --forest-deep: 24 27 32;
+  /* ════════ OBSIDIAN × LUXURY GOLD ════════
+     Near-black warm field, champagne accents. Two patinas (verdigris, copper)
+     stay off-gold so charts and status colours remain distinguishable. */
+  --space: 7 7 10;
+  --surface: 17 16 18;
+  --card: 23 21 22;
+  --card-hover: 33 30 28;
+  --forest: 196 184 158;
+  --forest-deep: 26 23 18;
 
-  --accent: 139 181 211;
-  --accent-light: 139 181 211;
-  --cyan: 139 181 211;
-  --jade: 122 178 150;         /* status + lab charts only */
-  --jade-light: 150 198 172;
-  --coral: 219 132 112;        /* errors + lab charts only */
-  --maroon: 60 66 76;
-  --maroon-deep: 36 40 47;
+  --accent: 229 184 75;        /* champagne gold — actions, active states */
+  --accent-light: 245 208 97;
+  --cyan: 255 226 150;         /* pale champagne — live marks, glows */
+  --jade: 112 176 150;         /* verdigris */
+  --jade-light: 160 214 190;
+  --coral: 226 112 86;        /* copper */
+  --maroon: 120 84 24;
+  --maroon-deep: 46 34 14;
 
-  --muted: 163 168 177;
-  --fg: 236 237 239;
+  --muted: 184 176 160;
+  --fg: 243 239 230;
 
-  --mesh: 120 128 140;
-  --glow-1: 60 66 76;
-  --glow-2: 60 66 76;
-  --mars: 120 128 140;
-  --mars-glow: 163 168 177;
+  /* background network + glows */
+  --mesh: 201 164 76;
+  --glow-1: 150 112 36;
+  --glow-2: 184 134 11;
+
+  --mars: 200 120 40;          /* amber secondary */
+  --mars-glow: 255 190 90;
   color-scheme: dark;
 }
 
@@ -199,7 +202,7 @@ html[data-theme="dark"] .vedin-page {
   body {
     background-color: rgb(var(--space));
     color: rgb(var(--fg));
-    font-family: 'Hanken Grotesk Variable', 'Noto Sans JP', 'Hiragino Sans', 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -1631,31 +1634,34 @@ body::before {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   LIGHT — white paper, graphite ink, indigo accent (AA at every size). Enabled by <html data-theme="light">.
+   LIGHT — "Tokyo Day": clean bright surfaces, neon accents darkened for
+   AA contrast, and NO neon glow. Enabled by <html data-theme="light">.
    ══════════════════════════════════════════════════════════════════ */
 html[data-theme="light"],
 html[data-theme="light"] .site-root {
-  --space: 251 251 250;
-  --surface: 244 244 242;
-  --card: 255 255 255;
-  --card-hover: 248 248 246;
-  --forest: 70 75 84;
-  --forest-deep: 236 236 233;
-  --accent: 27 79 114;
-  --accent-light: 27 79 114;
-  --cyan: 27 79 114;
-  --jade: 46 108 82;
-  --jade-light: 46 108 82;
-  --coral: 164 68 50;
-  --maroon: 70 75 84;
-  --maroon-deep: 50 54 61;
-  --muted: 90 95 104;
-  --fg: 23 25 29;
-  --mesh: 130 136 146;
-  --glow-1: 225 226 228;
-  --glow-2: 225 226 228;
-  --mars: 130 136 146;
-  --mars-glow: 90 95 104;
+  /* ════════ ALABASTER × ANTIQUE BRONZE ════════
+     Warm paper, espresso ink; the accent clears AA on it at every size. */
+  --space: 249 247 241;
+  --surface: 242 237 226;
+  --card: 255 253 248;
+  --card-hover: 252 248 238;
+  --forest: 76 66 48;
+  --forest-deep: 232 224 206;
+  --accent: 138 92 16;
+  --accent-light: 154 107 22;
+  --cyan: 122 79 8;
+  --jade: 47 110 84;
+  --jade-light: 52 120 92;
+  --coral: 160 70 38;
+  --maroon: 122 79 8;
+  --maroon-deep: 96 62 8;
+  --muted: 92 82 66;
+  --fg: 24 20 14;
+  --mesh: 168 120 20;
+  --glow-1: 224 186 96;
+  --glow-2: 212 175 55;
+  --mars: 168 92 20;
+  --mars-glow: 184 120 30;
   color-scheme: light;
 }
 
@@ -1818,7 +1824,7 @@ html[data-theme="light"] .section-subtitle {
   gap: 0.25rem;
   padding: 0.5rem 0.65rem;
   border-radius: 0.6rem;
-  font-family: inherit;
+  font-family: Orbitron, sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1950,7 +1956,7 @@ html[data-theme="light"] .section-subtitle {
   min-height: 2.9rem;
   padding: 0 1rem;
   border-radius: 0.8rem;
-  font-family: inherit;
+  font-family: Orbitron, sans-serif;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
   color: rgb(var(--muted));
@@ -2245,7 +2251,7 @@ html[data-theme="light"] .tech-decor {
    ══════════════════════════════════════════════════════════════════ */
 :root {
   /* room reserved under the footer so the dock never covers content */
-  --dock-space: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  --dock-space: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 }
 
 .ai-dock {

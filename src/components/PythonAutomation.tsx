@@ -1,13 +1,16 @@
 import PageStage from './PageStage'
 import PageTitle from './PageTitle'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Bot, GitBranch, Database, ArrowUpRight, Newspaper, Calendar, FileSpreadsheet, type LucideIcon } from 'lucide-react'
+import { Bot, GitBranch, Database, Play, Newspaper, Calendar, FileSpreadsheet, type LucideIcon } from 'lucide-react'
 import JourneyCrosslink from './JourneyCrosslink'
 
 /**
- * PythonAutomation — the scripts, one card each.
+ * PythonAutomation — "Cyber Python" terminal / hacker-IDE aesthetic.
  * Real scripts from the caregiving → coding transition (ported from legacy HTML).
  */
+const NEON = '#22ff88'
+
 interface Tool { icon: LucideIcon; name: string; file: string; cmd: string; desc: string; tags: string[]; github?: string }
 
 const TOOLS: Tool[] = [
@@ -51,38 +54,85 @@ const TOOLS: Tool[] = [
 
 const STACK = ['Python 3.12', 'Pandas', 'OpenPyXL', 'Selenium', 'BeautifulSoup', 'Schedule', 'psutil']
 
-function ToolCard({ tool }: { tool: Tool }) {
+function ToolCard({ tool, i }: { tool: Tool; i: number }) {
   const Icon = tool.icon
   return (
-    <article className="glass-card flex min-w-0 flex-col p-6">
-      <Icon size={22} strokeWidth={1.6} className="text-accent" aria-hidden />
-      <h3 className="mt-4 text-lg font-semibold text-fg">{tool.name}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">{tool.desc}</p>
-      <pre className="mt-5 overflow-x-auto rounded border border-fg/10 bg-surface px-3 py-2.5 text-xs leading-relaxed text-fg"><code>{tool.cmd}</code></pre>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Libraries">
-          {tool.tags.map((t) => <li key={t} className="tech-tag">{t}</li>)}
-        </ul>
-        <a href="https://github.com/johnathanMT" target="_blank" rel="noopener noreferrer" className="text-link text-sm">
-          Source <ArrowUpRight size={14} aria-hidden />
-        </a>
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.4, delay: i * 0.06 }}
+      whileHover={{ y: -6 }}
+      className="group relative block overflow-hidden rounded-xl border border-emerald-500/20 bg-[#070d0a]/80 font-mono shadow-lg transition-colors hover:border-emerald-400/60"
+      style={{ boxShadow: '0 0 0 1px rgba(34,255,136,0.04)' }}
+    >
+      <div className="flex items-center gap-2 border-b border-emerald-500/15 bg-[#0b1410] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/70" />
+        <span className="ml-2 truncate text-xs text-emerald-300/60">~/automation/{tool.file}</span>
       </div>
-    </article>
+
+      <div className="p-5">
+        <div className="mb-3 flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-shadow group-hover:shadow-[0_0_18px_rgba(34,255,136,0.45)]">
+            <Icon size={20} />
+          </span>
+          <h3 className="text-base font-semibold text-emerald-50">{tool.name}</h3>
+        </div>
+
+        <div className="mb-3 rounded-md border border-emerald-500/15 bg-black/50 px-3 py-2 text-[12.5px] leading-relaxed">
+          <span className="text-emerald-400">$</span>{' '}
+          <span className="text-emerald-200/90">{tool.cmd}</span>
+          <span className="ml-0.5 inline-block w-2 animate-pulse bg-emerald-400" style={{ height: '1em', verticalAlign: '-2px' }} />
+        </div>
+
+        <p className="mb-4 text-sm leading-relaxed text-emerald-100/60" style={{ fontFamily: 'system-ui, sans-serif' }}>
+          {tool.desc}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {tool.tags.map((t) => (
+              <span key={t} className="rounded border border-emerald-500/25 px-2 py-0.5 text-[11px] text-emerald-300/80">
+                {t}
+              </span>
+            ))}
+          </div>
+          <a
+            href="https://github.com/johnathanMT"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-xs text-emerald-300 opacity-70 transition-opacity hover:opacity-100"
+          >
+            <Play size={13} /> source
+          </a>
+        </div>
+      </div>
+
+      <span
+        className="pointer-events-none absolute inset-x-0 top-0 h-px -translate-y-full bg-gradient-to-r from-transparent via-emerald-400 to-transparent transition-transform duration-700 group-hover:translate-y-[200px]"
+        style={{ boxShadow: `0 0 12px ${NEON}` }}
+      />
+    </motion.article>
   )
 }
 
 export default function PythonAutomation() {
   return (
     <PageStage
+      motif="about"
+      soft
       header={(
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <PageTitle className="mt-2">Python Automation</PageTitle>
-          <p className="enter-sub mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        <div className="mx-auto max-w-6xl px-6 text-center font-mono">
+          <p className="lux-eyebrow enter-eyebrow text-sm uppercase tracking-[0.3em]">// python.automation</p>
+          <PageTitle className="mt-2">Cyber Python Tools</PageTitle>
+          <p className="enter-sub mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted" style={{ fontFamily: 'system-ui' }}>
             Scripts I built while working as a caregiver in Japan — automating the boring parts of
             hospital reports, shift emails, and study research. The practical “how” after the{' '}
-            <Link to="/bibliography" className="text-accent underline-offset-2 hover:underline">journey</Link>
+            <Link to="/bibliography" className="text-emerald-500 underline-offset-2 hover:underline">journey</Link>
             {' '}and alongside my{' '}
-            <Link to="/studying" className="text-accent underline-offset-2 hover:underline">studying</Link>.
+            <Link to="/studying" className="text-emerald-500 underline-offset-2 hover:underline">studying</Link>.
           </p>
         </div>
       )}
@@ -90,18 +140,27 @@ export default function PythonAutomation() {
     <section
       id="python-automation"
       className="relative overflow-hidden py-16 sm:py-24"
+      style={{ background: 'transparent' }}
     >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(34,255,136,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(34,255,136,0.05) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 80%)',
+        }}
+      />
       <div className="relative mx-auto max-w-6xl px-6">
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-10 flex flex-wrap justify-center gap-2">
           {STACK.map((lib) => (
-            <span key={lib} className="tech-tag">
+            <span key={lib} className="rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-muted">
               {lib}
             </span>
           ))}
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOLS.map((t) => <ToolCard key={t.file} tool={t} />)}
+          {TOOLS.map((t, i) => <ToolCard key={t.file} tool={t} i={i} />)}
         </div>
 
         <div className="px-0">

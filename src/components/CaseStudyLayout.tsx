@@ -28,7 +28,7 @@ function Section({ icon: Icon, title, children }: { icon: LucideIcon; title: str
 /** Placeholder diagram: the request flow as labelled boxes, until a real diagram is drawn. */
 function ArchitectureFlow({ steps, note }: { steps: string[]; note: string }) {
   return (
-    <div className="py-2">
+    <div className="rounded-xl border border-dashed border-accent/40 p-4 sm:p-5">
       <ol className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
         {steps.map((step, i) => (
           <Fragment key={step}>
@@ -50,6 +50,7 @@ export default function CaseStudyLayout({ study, lang = 'en' }: { study: CaseStu
 
   return (
     <PageStage
+      motif="projects"
       header={(
         <div lang={copyLang} className="mx-auto max-w-4xl px-4 sm:px-6">
       <Link
@@ -61,7 +62,7 @@ export default function CaseStudyLayout({ study, lang = 'en' }: { study: CaseStu
 
       {/* hero */}
       <header className="mt-6">
-        <p className="text-sm text-muted">{t.caseStudy} · {copy.kind}</p>
+        <p className="lux-eyebrow enter-eyebrow font-mono text-xs uppercase tracking-[0.3em]">{t.caseStudy} · {copy.kind}</p>
         <PageTitle className="mb-4 mt-3">{study.name}</PageTitle>
         {study.localName && <p lang="my" className="mt-1 text-muted">{study.localName}</p>}
         <p className="enter-sub mt-4 max-w-3xl text-lg leading-relaxed text-muted">{copy.summary}</p>
@@ -84,7 +85,7 @@ export default function CaseStudyLayout({ study, lang = 'en' }: { study: CaseStu
             src={SITE.asset(study.thumb)}
             alt={study.thumbAlt ?? `${study.name} — homepage`}
             width={study.thumbSize?.[0] ?? 960} height={study.thumbSize?.[1] ?? 600}
-            className="w-full rounded-2xl border border-white/10 object-cover object-top "
+            className="w-full rounded-2xl border border-white/10 object-cover object-top shadow-xl"
             decoding="async"
           />
         )}

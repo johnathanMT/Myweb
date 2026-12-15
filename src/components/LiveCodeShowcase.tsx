@@ -148,7 +148,8 @@ export default function LiveCodeShowcase() {
 
   return (
     <section id="livecode" ref={viewRef} className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-6">
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-jade">// C# · .NET 8 — LIVE LESSONS</p>
         <h2 className="signature-section-title mt-4 text-white">
           <Terminal className="text-accent-light" size={30} /> Live from <span className="text-accent-light">the editor</span>
         </h2>

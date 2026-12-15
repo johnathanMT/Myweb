@@ -4,25 +4,30 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer
 import { SITE } from '../config/site'
 import useTheme from '../hooks/useTheme'
 import { useLang } from '../context/LangContext'
+import AmbientBackground from '../components/AmbientBackground'
+import TechDecor from '../components/TechDecor'
 import Navbar from '../components/Navbar'
 import Footer from '../components/MegaFooter'
+import HudFrame from '../components/HudFrame'
+import AiRobotDock from '../components/AiRobotDock'
 import PortfolioChat from '../components/PortfolioChat'
 import PageSkeleton from '../components/PageSkeleton'
 
 /**
  * SiteLayout — the persistent chrome for every routed page.
  *
- * Navbar, Footer and the chat button mount ONCE; only the <Outlet> swaps.
- * That keeps navigation snappy (no Navbar flicker)
+ * Background, Navbar, Footer and overlays mount ONCE; only the <Outlet> swaps.
+ * That keeps navigation snappy (no re-painting the backdrop, no Navbar flicker)
  * and lets AnimatePresence cross-fade pages.
  *
- * z-index stack: main + footer (10) → chat (46) → Navbar (50).
+ * z-index stack: backdrop (0) → main + footer (10) → HUD (40) → dock (45) → Navbar (50).
  */
 export default function SiteLayout() {
   const { lang, setLang } = useLang()
   const { theme, toggle: toggleTheme } = useTheme()
   const { pathname } = useLocation()
   const reduceMotion = useReducedMotion()
+  const isHome = pathname === '/'
 
   // Warm-up ping: wake the Render free-tier backend early. A normal CORS fetch —
   // 'no-cors' would be cancelled by the API's Cross-Origin-Resource-Policy.
@@ -45,12 +50,16 @@ export default function SiteLayout() {
     // overflow-x: clip (not hidden) — hidden would make this a scroll container and
     // break every position:sticky descendant (the /gallery card deck).
     <div className="site-root relative min-h-screen overflow-x-clip text-fg">
+      <AmbientBackground />
+      <TechDecor />
+
       <Navbar lang={lang} setLang={setLang} theme={theme} toggleTheme={toggleTheme} />
 
       <main
         className="relative z-10 min-h-screen"
         style={{
-          paddingTop: 'calc(4rem + env(safe-area-inset-top, 0px))',
+          // Home's hero is full-bleed under the glass navbar; other pages clear it.
+          paddingTop: isHome ? undefined : 'calc(4rem + env(safe-area-inset-top, 0px))',
           paddingLeft: 'env(safe-area-inset-left, 0px)',
           paddingRight: 'env(safe-area-inset-right, 0px)',
         }}
@@ -67,7 +76,10 @@ export default function SiteLayout() {
 
       <Footer lang={lang} />
 
+      <AiRobotDock />
       <PortfolioChat />
+
+      <HudFrame />
     </div>
   )
 }

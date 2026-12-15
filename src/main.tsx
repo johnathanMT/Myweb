@@ -17,7 +17,6 @@ import {
 import './index.css'
 import './signature.css'
 import './luxury.css'
-import './premium.css'
 
 // Full-screen immersive worlds — rendered OUTSIDE SiteLayout (no Navbar/Footer).
 const Remembrance = lazy(() => import('./components/Remembrance'))

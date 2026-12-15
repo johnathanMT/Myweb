@@ -6,19 +6,16 @@ import { prefetchRoute } from '../routes'
 import ThemeToggle from './ThemeToggle'
 import type { Theme } from '../hooks/useTheme'
 
-interface LangOption { code: string; name: string }
+interface LangOption { code: string; flag: string; name: string }
 const LANGS: LangOption[] = [
-  { code: 'en', name: 'English' },
-  { code: 'mm', name: 'မြန်မာ' },
-  { code: 'jp', name: '日本語' },
-  { code: 'vn', name: 'Tiếng Việt' },
-  { code: 'ne', name: 'नेपाली' },
-  { code: 'id', name: 'Indonesia' },
-  { code: 'zh', name: '中文' },
+  { code: 'en', flag: '🇬🇧', name: 'English' },
+  { code: 'mm', flag: '🇲🇲', name: 'မြန်မာ' },
+  { code: 'jp', flag: '🇯🇵', name: '日本語' },
+  { code: 'vn', flag: '🇻🇳', name: 'Tiếng Việt' },
+  { code: 'ne', flag: '🇳🇵', name: 'नेपाली' },
+  { code: 'id', flag: '🇮🇩', name: 'Indonesia' },
+  { code: 'zh', flag: '🇨🇳', name: '中文' },
 ]
-
-/** What the picker shows: the language's own ISO code. */
-const CODE: Record<string, string> = { en: 'EN', mm: 'MY', jp: 'JA', vn: 'VI', ne: 'NE', id: 'ID', zh: 'ZH' }
 
 const isGitHub = window.location.hostname.includes('github.io')
 const blogPath = isGitHub ? '/Myweb/blog.html' : '/blog.html'
@@ -136,8 +133,8 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Logo → Home */}
         <Link to="/" onClick={() => onSamePage('/')} aria-label="Home" className="group flex shrink-0 items-center gap-2.5">
-          <span className="nav-logo">M</span>
-          <span className="hidden text-[15px] font-semibold tracking-tight text-fg sm:inline">{PERSONAL.handle}</span>
+          <span className="nav-logo font-groovy">M</span>
+          <span className="hidden font-groovy text-sm tracking-wide text-muted transition-colors group-hover:text-fg sm:inline">{PERSONAL.handle}</span>
         </Link>
 
         {/* Desktop links */}
@@ -180,15 +177,16 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
                   {/* pt-2 bridges the hover gap between trigger and panel */}
                   <div id="lab-menu" className={`absolute left-0 top-full pt-2 transition-all duration-200 ${labOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
                     <div className="glass-menu w-60 p-1.5">
+                      <p className="px-3 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-wider text-accent/80">// lab modules</p>
                       {LAB_LINKS.map((sub) => (
                         <Link
                           key={sub.key}
                           to={sub.to}
-                          className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs transition-colors ${
+                          className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs transition-colors ${
                             labActive && hash === sub.to.slice(4) ? 'bg-accent/15 text-accent-light' : 'text-muted hover:bg-accent/10 hover:text-fg'
                           }`}
                         >
-                          {label(sub.key)}
+                          <span className="node-dot" aria-hidden /> {label(sub.key)}
                         </Link>
                       ))}
                     </div>
@@ -211,7 +209,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
               aria-label={`Language: ${current.name}`}
               className="icon-btn w-auto gap-1 px-2"
             >
-              <span className="text-xs font-semibold">{CODE[current.code]}</span>
+              <span className="text-base leading-none">{current.flag}</span>
               <ChevronDown size={12} className={`transition-transform ${langOpen ? 'rotate-180' : ''}`} aria-hidden />
             </button>
             <ul
@@ -219,14 +217,14 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
               aria-label="Language"
               className={`glass-menu absolute right-0 top-full mt-2 w-44 p-1.5 transition-all duration-200 ${langOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}
             >
-              {LANGS.map(({ code, name }) => (
+              {LANGS.map(({ code, flag, name }) => (
                 <li key={code} role="option" aria-selected={lang === code}>
                   <button
                     type="button"
                     onClick={() => { setLang(code); setLangOpen(false) }}
                     className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${lang === code ? 'bg-accent/15 text-accent-light' : 'text-muted hover:bg-accent/10 hover:text-fg'}`}
                   >
-                    {name}
+                    <span className="text-base">{flag}</span>{name}
                   </button>
                 </li>
               ))}
@@ -279,16 +277,16 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
 
               {item.key === 'stack' && (
                 <li className="drawer-item my-1 rounded-xl border border-accent/15 bg-accent/[0.05] p-1" style={{ transitionDelay: menuOpen ? `${40 + i * 25}ms` : '0ms' }}>
-                  <p className="px-4 pb-1 pt-1.5 text-[10px] text-accent/80">{label('labMenu')}</p>
+                  <p className="px-4 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-wider text-accent/80">{label('labMenu')}</p>
                   <div className="grid grid-cols-2 gap-0.5">
                     {LAB_LINKS.map((sub) => (
                       <Link
                         key={sub.key}
                         to={sub.to}
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs text-muted transition-colors hover:bg-accent/10 hover:text-fg"
+                        className="flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs text-muted transition-colors hover:bg-accent/10 hover:text-fg"
                       >
-                        {label(sub.key)}
+                        <span className="node-dot" aria-hidden /> {label(sub.key)}
                       </Link>
                     ))}
                   </div>
@@ -298,18 +296,18 @@ export default function Navbar({ lang, setLang, theme, toggleTheme }: NavbarProp
           ))}
 
           <li className="drawer-item mt-2 border-t border-accent/10 pt-3">
-            <p className="px-4 pb-2 text-xs text-muted">Language</p>
+            <p className="px-4 pb-2 font-mono text-xs text-muted">Language</p>
             <div className="flex flex-wrap items-center gap-1.5 px-4">
-              {LANGS.map(({ code, name }) => (
+              {LANGS.map(({ code, flag, name }) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLang(code)}
                   aria-label={name}
                   aria-pressed={lang === code}
-                  className={`h-10 w-11 rounded-lg text-xs font-semibold transition-all ${lang === code ? 'bg-accent/25 ring-1 ring-accent/60' : 'bg-accent/[0.06] opacity-70 hover:opacity-100'}`}
+                  className={`h-10 w-11 rounded-lg text-base transition-all ${lang === code ? 'bg-accent/25 ring-1 ring-accent/60' : 'bg-accent/[0.06] opacity-70 hover:opacity-100'}`}
                 >
-                  {CODE[code]}
+                  {flag}
                 </button>
               ))}
             </div>
