@@ -9,7 +9,7 @@ import {
 import JourneyCrosslink from './JourneyCrosslink'
 import { SITE } from '../config/site'
 import {
-  CERTIFICATES_NEWEST_FIRST, IBM_CERT_COUNT, IBM_RAG_PROGRAMME, formatCertDate, type Certificate,
+  CERTIFICATES_SORTED, IBM_CERT_COUNT, formatCertDate, type Certificate,
 } from '../data/certificates'
 
 /**
@@ -23,7 +23,7 @@ interface Stat { value: string; label: string }
 const STATS: Stat[] = [
   { value: 'L5', label: 'NCC Diploma (L4 complete)' },
   // Derived from data/certificates.ts so it stays correct as certificates are added.
-  { value: String(IBM_CERT_COUNT), label: 'IBM course certificates' },
+  { value: String(IBM_CERT_COUNT), label: 'IBM certificates' },
   { value: '500+', label: 'Coding Hours' },
 ]
 
@@ -130,34 +130,9 @@ const OTHER_TRACKS = CURRICULUM.filter((c) => !c.ncc)
 
 // Certificates live in data/certificates.ts (shared with the stat and the chat assistant).
 
-/** "In progress: <programme> (n/total)" bar shown above the certificate cards. */
-function ProgrammeProgress() {
-  const p = IBM_RAG_PROGRAMME
-  return (
-    <div className="mb-5 rounded-2xl border p-5 sm:p-6"
-      style={{ borderColor: `${GOLD}44`, background: 'linear-gradient(160deg, rgba(48,38,22,0.82), rgba(18,16,22,0.82))' }}>
-      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-        <p className="text-[#f3ead6]/90">
-          <span className="text-[11px] uppercase tracking-[0.2em]" style={{ color: GOLD }}>In progress:</span>{' '}
-          {p.title}
-        </p>
-        <span className="text-xs text-[#cfc4ad]/80">{p.completed}/{p.total} courses</span>
-      </div>
-      <div
-        role="progressbar"
-        aria-label={`${p.title} progress`}
-        aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.completed}
-        aria-valuetext={`${p.completed} of ${p.total} courses completed`}
-        className="h-1.5 overflow-hidden rounded-full bg-white/10"
-      >
-        <div className="h-full rounded-full" style={{ width: `${(p.completed / p.total) * 100}%`, background: GOLD }} />
-      </div>
-    </div>
-  )
-}
-
 function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
   const date = formatCertDate(cert.date)
+  const main = cert.kind === 'professional'
   return (
     <motion.article
       initial={{ opacity: 0, y: 22 }}
@@ -165,18 +140,18 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: i * 0.08 }}
       className="group flex flex-col overflow-hidden rounded-2xl border backdrop-blur-md sm:flex-row"
-      style={{ borderColor: `${GOLD}44`, background: 'linear-gradient(160deg, rgba(28,28,40,0.55), rgba(18,16,22,0.6))' }}
+      style={{ borderColor: main ? `${GOLD}99` : `${GOLD}44`, background: 'linear-gradient(160deg, rgba(28,28,40,0.55), rgba(18,16,22,0.6))' }}
     >
       <a
         href={cert.verifyUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Verify ${cert.title} on ${cert.platform} (opens in a new tab)`}
-        className="relative block shrink-0 bg-white p-2 sm:w-72"
+        className={`relative flex shrink-0 items-center bg-white p-2 ${main ? 'sm:w-1/2' : 'sm:w-72'}`}
       >
         <img
           src={SITE.asset(cert.image)}
-          alt={`${cert.issuer} course certificate: ${cert.title}, awarded to Myo Thant Naing, ${date}`}
+          alt={`${cert.issuer} ${main ? 'professional' : 'course'} certificate: ${cert.title}, awarded to Myo Thant Naing, ${date}`}
           width={cert.width}
           height={cert.height}
           className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
@@ -190,16 +165,16 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
         </p>
         <div className="mt-1.5 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-lg text-[#f3ead6]" style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
+            <h3 className={`text-[#f3ead6] ${main ? 'text-xl sm:text-2xl' : 'text-lg'}`} style={{ fontFamily: 'Georgia, serif' }}>{cert.title}</h3>
             <p className="mt-1 text-xs text-[#cfc4ad]/60">{cert.issuer} · {cert.platform} · <time dateTime={cert.date}>{date}</time></p>
           </div>
           {cert.badge && (
             <img
-              src={SITE.asset(cert.badge)}
-              alt={`${cert.issuer} digital badge: ${cert.title}`}
-              width={64}
-              height={64}
-              className="h-16 w-16 shrink-0 drop-shadow-md"
+              src={SITE.asset(cert.badge.image)}
+              alt={`${cert.issuer} digital badge: ${cert.badge.title}`}
+              width={80}
+              height={80}
+              className="h-20 w-20 shrink-0 rounded-full drop-shadow-md"
               loading="lazy"
               decoding="async"
             />
@@ -211,6 +186,14 @@ function CertificateCard({ cert, i }: { cert: Certificate; i: number }) {
               style={{ borderColor: `${GOLD}55`, color: GOLD }}>{s}</li>
           ))}
         </ul>
+        {cert.courses && (
+          <div className="mt-4">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#cfc4ad]/70">{cert.courses.length} courses completed</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-[#cfc4ad]/80">
+              {cert.courses.map((name) => <li key={name}>{name}</li>)}
+            </ol>
+          </div>
+        )}
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
           <a
             href={cert.verifyUrl}
@@ -451,9 +434,8 @@ export default function StudyingLibrary() {
         </div>
 
         <h3 id="certificates" className="mb-5 scroll-mt-24 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Verified certificates</h3>
-        <ProgrammeProgress />
         <div className="mb-14 grid gap-5">
-          {CERTIFICATES_NEWEST_FIRST.map((c, i) => <CertificateCard key={c.credentialId} cert={c} i={i} />)}
+          {CERTIFICATES_SORTED.map((c, i) => <CertificateCard key={c.credentialId} cert={c} i={i} />)}
         </div>
 
         <h3 className="mb-5 text-center text-[11px] uppercase tracking-[0.25em] text-[#cfc4ad]/60 sm:mb-6 sm:text-sm">Reading room shelves</h3>
