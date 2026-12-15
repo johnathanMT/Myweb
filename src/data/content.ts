@@ -109,13 +109,13 @@ export const PERSONAL: PersonalData = {
   tagline: 'From Caring to Coding in Japan 🇯🇵',
   // The one job title used site-wide, keyed by LangContext code.
   titles: {
-    en: 'AI & Full-Stack Engineer · BSc Computer Science (in progress)',
-    jp: 'AI・フルスタックエンジニア · コンピュータサイエンス学士課程 在学中',
-    mm: 'AI နှင့် Full-Stack အင်ဂျင်နီယာ · ကွန်ပျူတာသိပ္ပံ ဘွဲ့ (BSc) တက်ရောက်ဆဲ',
-    vn: 'Kỹ sư AI & Full-Stack · Cử nhân Khoa học Máy tính (đang học)',
-    ne: 'AI तथा फुल-स्ट्याक इन्जिनियर · BSc कम्प्युटर विज्ञान (अध्ययनरत)',
-    id: 'AI & Full-Stack Engineer · BSc Ilmu Komputer (sedang ditempuh)',
-    zh: 'AI 与全栈工程师 · 计算机科学学士（在读）',
+    en: 'AI & Agentic AI (in progress) · BSc Computer Science (in progress)',
+    jp: 'AI・Agentic AI（学習中） · コンピュータサイエンス学士課程 在学中',
+    mm: 'AI နှင့် Agentic AI (လေ့လာဆဲ) · ကွန်ပျူတာသိပ္ပံ ဘွဲ့ (BSc) တက်ရောက်ဆဲ',
+    vn: 'AI & Agentic AI (đang học) · Cử nhân Khoa học Máy tính (đang học)',
+    ne: 'AI तथा Agentic AI (अध्ययनरत) · BSc कम्प्युटर विज्ञान (अध्ययनरत)',
+    id: 'AI & Agentic AI (sedang dipelajari) · BSc Ilmu Komputer (sedang ditempuh)',
+    zh: 'AI 与 Agentic AI（学习中） · 计算机科学学士（在读）',
   },
   bio: 'Living in Japan. Transforming from Healthcare to Tech. I build software to solve real-world problems.',
   // Landing-page profile summary (HomePage → ProfileSummary), keyed by LangContext
@@ -152,7 +152,7 @@ export const PERSONAL: PersonalData = {
   },
   // Full bio on the About page (English visitors; other languages keep their short bio).
   aboutBio: [
-    'I’m Myo Thant Naing, an AI & full-stack engineer in Japan, studying for a BSc in Computer Science. I started out in international relations and spent years as a caregiver (kaigo) before I moved into software. Caring for people taught me patience and empathy, and it taught me to build for the person on the other side of the screen.',
+    'I’m Myo Thant Naing. I live in Japan, where I’m studying AI & Agentic AI and working toward a BSc in Computer Science. I started out in international relations and spent years as a caregiver (kaigo) before I moved into software. Caring for people taught me patience and empathy, and it taught me to build for the person on the other side of the screen.',
     'These days I build full-stack apps with C#/.NET and React, develop practical AI systems, and wire up IoT devices with M5Stack. I’m working toward becoming a specialized AI & Agentic AI Engineer, focused on autonomous AI agents, intelligent orchestration and resilient system architecture. I’m proof that it is better late than never.',
   ],
   slogan: 'Better Late Than Never',

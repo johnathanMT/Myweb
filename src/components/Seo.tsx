@@ -23,9 +23,9 @@ interface SeoProps {
 }
 
 const SITE_NAME = 'Myo Thant Naing'
-const DEFAULT_TITLE = 'Myo Thant Naing — AI & Full-Stack Engineer · BSc Computer Science (in progress)'
+const DEFAULT_TITLE = 'Myo Thant Naing — AI & Agentic AI (in progress) · BSc Computer Science (in progress)'
 const DEFAULT_DESC =
-  'AI & Full-Stack Engineer in Japan, building full-stack apps (C#/.NET, React, Three.js) and Agentic AI systems. From caring to coding.'
+  'Studying AI & Agentic AI in Japan and building full-stack apps (C#/.NET, React, Three.js) and Agentic AI systems. From caring to coding.'
 const DEFAULT_IMAGE = `${SITE.url}/Myweb_photo/My_profile2_for_myweb.jpg`
 
 export default function Seo({ title, description, path = '', image, noindex = false }: SeoProps) {

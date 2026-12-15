@@ -2,7 +2,7 @@
 
 # MTN.Digitosphere
 
-### The portfolio of Myo Thant Naing — AI & Full-Stack Engineer
+### The portfolio of Myo Thant Naing — AI & Agentic AI (in progress)
 
 **[myothant.dev](https://myothant.dev)**
 

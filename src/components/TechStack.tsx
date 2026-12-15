@@ -85,7 +85,7 @@ const EN: StackText = {
   title: 'AI Engineering my way',
   accent: 'from care to code',
   intro: '',
-  paras: ['International Relations graduate turned Software Engineer. By day, I support those in need as a care worker; by night, I’m deep-diving into CS and building Agentic AI systems. I bring human-centric perspective to every line of code I write.',
+  paras: ['International Relations graduate, now studying Computer Science and AI. By day, I support those in need as a care worker; by night, I’m deep-diving into CS and building Agentic AI systems. I bring human-centric perspective to every line of code I write.',
     'That path shaped how I build: patient, detail-driven, and focused on people. I taught myself to ship full-stack systems end-to-end — from database schema to deployed UI.',
     'My core strength is robust backend engineering with C# / .NET 8 (REST APIs, EF Core, JWT auth, rate limiting), paired with a modern React + Vite + Tailwind frontend and 3D WebGL experiences.',
     'Everything here runs on a decoupled, security-hardened architecture: a Vercel-hosted frontend talking to a .NET API on Render, backed by Aiven MySQL and Cloudinary media.',
