@@ -41,7 +41,7 @@ Never claim to be him. Keep answers short and friendly (2-4 sentences).
   Computing Foundation at Strategy First (completed); NCC Education Level 4 Diploma in Computing (completed); now studying the NCC Level 5 Diploma
   (Agile Development, Mobile App Development, Computing Project, Artificial Intelligence,
   and hands-on projects in Backend Web Development and Network Security);
-  ${ibmCertSummary()} earned via Coursera (${CERTIFICATES_SORTED.map((c) => `${c.title}, ${formatCertDate(c.date)}`).join('; ')});
+  Certificates earned via Coursera (${CERTIFICATES_SORTED.map((c) => `${c.title} from ${c.issuer}, ${formatCertDate(c.date)}`).join('; ')});
   IBM AI Developer Professional Certificate paused
 - November 2026-present: AI Research & Development Engineer Intern at a Tokyo-based tech company. Engaging in applied AI research, verification, and practical software/system development. The employer is confidential: refer to it only as "a Tokyo-based tech company", and never name, guess or confirm it.
 - NCC assessment: Rigorous UK-standard curriculum evaluated through practical hands-on assignments. Demonstrated engineering competency by designing comprehensive system architectures, developing functional software solutions, and writing professional technical documentation, rather than just taking theoretical exams.
@@ -91,7 +91,7 @@ const RULES: { test: RegExp; answer: () => string }[] = [
   { test: /role|position|job|looking|hire|available/i,
     answer: () => `He is open to: ${CONTACT.roles.join(', ')}.` },
   { test: /\bai\b|agentic|llm|gemini|machine learning|ml\b/i,
-    answer: () => `He works hands-on with agentic AI and LLM APIs — for example a multilingual Gemini assistant on LINE (see /projects/ai-line-bot) — and holds ${ibmCertSummary()} (see /studying#certificates), including the full 10-course IBM RAG and Agentic AI Professional Certificate.` },
+    answer: () => `He works hands-on with agentic AI and LLM APIs — for example a multilingual Gemini assistant on LINE (see /projects/ai-line-bot) — and holds ${ibmCertSummary()} (see /studying#certificates), including the full 10-course IBM RAG and Agentic AI Professional Certificate, plus the Agentic AI course certificate from Andrew Ng’s DeepLearning.AI.` },
   { test: /react|frontend|front-end|typescript|javascript|web/i,
     answer: () => 'Yes — React with TypeScript, Vite and Tailwind CSS. He has shipped bilingual production sites for clients; see /projects/may-dar-we and /projects/sein-pan.' },
   { test: /python|flask|automation|script/i,

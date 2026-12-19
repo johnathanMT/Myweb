@@ -53,6 +53,15 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     kind: 'course',
+    title: 'Agentic AI',
+    issuer: 'DeepLearning.AI', platform: 'Coursera', date: '2026-12-16',
+    credentialId: 'HUF0XVFSZ8H9',
+    verifyUrl: 'https://coursera.org/verify/HUF0XVFSZ8H9',
+    image: 'Myweb_photo/cert-deeplearning-ai-agentic-ai.webp', width: 1200, height: 919,
+    skills: ['Agentic AI', 'Reflection', 'Tool Use', 'Planning', 'Multi-Agent Systems', 'Evaluation'],
+  },
+  {
+    kind: 'course',
     title: 'Machine Learning with Python: Build Real-World ML Models',
     issuer: 'IBM', platform: 'Coursera', date: '2026-12-09',
     credentialId: 'Q9TTXBPJ609B',
