@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionStyle, type MotionValue,
+  animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform, type MotionStyle, type MotionValue,
 } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, Pause, Play, type LucideIcon } from 'lucide-react'
 import { prefetchRoute } from '../routes'
 import { useInView } from '../hooks/useInView'
 import './ExploreWheel.css'
@@ -16,10 +16,14 @@ export interface Destination { to: string; title: string; blurb: string; Icon: L
 const DRAG_THRESHOLD = 6      // px before a press becomes a drag
 const WHEEL_STEP = 60         // scroll distance per notch
 const WHEEL_COOLDOWN = 170    // ms between notches
+const SPIN_SPEED = 9          // auto-spin, degrees per second (one turn = 40s)
+const SPIN_RESUME = 3500      // ms of rest after the visitor lets go
 
 const mod = (n: number, m: number) => ((n % m) + m) % m
 /** Signed angle in (-180, 180]: 0 = the 3 o'clock slot, negative = above it. */
 const wrapAngle = (deg: number) => 180 - mod(180 - deg, 360)
+/** Cabins and the card hold the spin while hovered or focused; the bare gear does not. */
+const holdsSpin = (el: EventTarget) => el instanceof Element && !!el.closest('.wheel-node, .wheel-panel')
 
 /** Outline of a gear centred on 0,0. */
 function gearPath(teeth: number, outer: number, inner: number): string {
@@ -89,6 +93,9 @@ function WheelNode({ item, angle, rot, active, onSelect, buttonRef }: NodeProps)
  * ExploreWheel — half a Ferris wheel anchored to the left edge. The node at
  * 3 o'clock is selected and described in the spotlight card.
  *
+ * It spins by itself while on screen, and rests while a cabin or the card is
+ * hovered / focused, after any input, when paused, or under reduced motion.
+ *
  * Input: drag / swipe, node click, buttons, arrow keys. The mouse wheel only
  * turns it after the visitor has pressed the wheel, and is handed back to the
  * page at the first / last item, so scrolling past never gets stuck.
@@ -110,8 +117,24 @@ export default function ExploreWheel({ items, header }: { items: Destination[]; 
   const drag = useRef<{ id: number; y: number; rot: number; radius: number; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
   const engaged = useRef(false)
+  const [spinning, setSpinning] = useState(true)
+  const hovered = useRef(false)
+  const focused = useRef(false)
+  const resumeAt = useRef(0)
+  const rest = () => { resumeAt.current = performance.now() + SPIN_RESUME }
+
+  useAnimationFrame((_, delta) => {
+    if (!spinning || reduced || !inView || hovered.current || focused.current || drag.current) return
+    if (performance.now() < resumeAt.current) return
+    // delta is capped so a background tab does not come back with a jump
+    const next = rot.get() - (SPIN_SPEED * Math.min(delta, 50)) / 1000
+    rot.set(next)
+    const n = Math.round(-next / stepDeg)
+    if (n !== notch.current) { notch.current = n; setActive(mod(n, count)) }
+  })
 
   const turnTo = (n: number, velocity = 0) => {
+    rest()
     notch.current = n
     setActive(mod(n, count))
     rot.stop()
@@ -215,7 +238,15 @@ export default function ExploreWheel({ items, header }: { items: Destination[]; 
   }
 
   return (
-    <div className={`wheel ${inView ? 'is-live' : ''}`} ref={stageRef}>
+    <div
+      className={`wheel ${inView ? 'is-live' : ''}`}
+      ref={stageRef}
+      onPointerOver={(e) => { hovered.current = e.pointerType === 'mouse' && holdsSpin(e.target) }}
+      onPointerLeave={() => { hovered.current = false }}
+      onPointerDownCapture={rest}
+      onFocus={(e) => { focused.current = e.target.matches(':focus-visible') && holdsSpin(e.target) }}
+      onBlur={() => { focused.current = false }}
+    >
       <div className="wheel-header">{header}</div>
       <div className="wheel-stage">
         <span className="wheel-beam" aria-hidden />
@@ -281,6 +312,16 @@ export default function ExploreWheel({ items, header }: { items: Destination[]; 
         <div className="wheel-controls">
           <button type="button" className="wheel-btn" aria-label="Previous destination" onClick={() => stepBy(-1)}><ChevronUp size={20} aria-hidden /></button>
           <button type="button" className="wheel-btn" aria-label="Next destination" onClick={() => stepBy(1)}><ChevronDown size={20} aria-hidden /></button>
+          {!reduced && (
+            <button
+              type="button"
+              className="wheel-btn"
+              aria-label={spinning ? 'Pause the wheel' : 'Spin the wheel'}
+              onClick={() => { resumeAt.current = 0; setSpinning(!spinning) }}
+            >
+              {spinning ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
+            </button>
+          )}
           <span className="wheel-hint">Drag the wheel or pick a node</span>
         </div>
 
